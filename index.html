@@ -377,6 +377,140 @@ dialog[open]{display:grid;grid-template-rows:1fr auto;padding:64px 5vw 26px;gap:
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   #motion{display:none}
 }
+#explore{margin:0 24px 20px 0}
+#explore[hidden]{display:none}
+#travel{margin-top:clamp(70px,9vw,150px);border-top:1px solid var(--rule);padding-top:36px}
+#travel h3{font-size:clamp(38px,5vw,86px);line-height:1.04}
+#travel em{color:var(--violet);font:italic 300 1.05em var(--book)}
+.trip-stats{display:flex;gap:5vw;margin:28px 0 36px;color:var(--muted);font-size:15px}
+.trip-stats span{display:flex;align-items:center;gap:12px}
+.trip-stats b{font:500 40px/1 var(--display);color:var(--white)}
+#journey.running{height:calc(100svh + 190vh)}
+.trip-panel{position:sticky;top:86px;display:grid;grid-template-columns:1.45fr 1fr;align-items:center;gap:4%;padding:clamp(16px,2.5vw,44px);background:radial-gradient(ellipse at 23% 55%,#39215d88,transparent 66%),#100d1c;border:1px solid var(--rule);border-radius:28px}
+.atlas{min-width:0}
+.trip-tools,.trip-controls{display:flex;align-items:center;gap:8px}
+.trip-panel button,#places,#explore{border:1px solid #ffffff40;border-radius:40px;padding:10px 16px;font:500 15px var(--display)}
+#places{margin-left:auto;min-width:0;max-width:48%;background:#211833;color:white}
+.trip-panel button:hover,.trip-panel button[aria-pressed=true],#explore,#shuffle{background:var(--violet);color:#170c29}
+#shuffle:hover,#explore:hover{background:white}
+#atlas-map{width:100%;height:min(43svh,31vw);margin:12px auto;fill:#403258;stroke:#171126;stroke-width:1;overflow:hidden}
+#atlas-map .visited{fill:#9267dc;cursor:pointer}
+#atlas-map .visited:hover,#atlas-map .here{fill:#ffdc93}
+#atlas-map circle{fill:#ffdc93;stroke:#fff5db;stroke-width:2;filter:drop-shadow(0 0 7px #ffbe58);cursor:pointer}
+#map-key:not([hidden]){display:flex;align-items:center;flex-wrap:wrap;gap:4px 16px;color:var(--muted);font-size:13px;margin:0 0 12px}
+#map-key span:before{content:"";display:inline-block;width:10px;height:10px;background:#9267dc;border-radius:2px;margin-right:6px}
+#map-key span+span:before{border-radius:50%;background:#ffdc93;box-shadow:0 0 8px #ffbe5870}
+#stop-name{color:#ffdc93;font-weight:500}
+#atlas-map .stop{stroke:#26163b;stroke-width:2.5;filter:none}
+#atlas-map .stop:hover,#atlas-map .active-stop{fill:white;stroke:#b76d09;filter:drop-shadow(0 0 6px #ffbe58)}
+#postcard #play-jumps{position:absolute;top:12px;right:12px;z-index:1;background:#100d1caf;color:white;font:700 16px Arial}
+#postcard #play-jumps:hover{background:#211833}
+.trip-controls{justify-content:space-between;flex-wrap:wrap}
+.trip-controls small{color:var(--muted);font-size:14px}
+#postcard{height:min(64svh,42vw);aspect-ratio:3/4;max-width:100%;justify-self:center;border-radius:18px;overflow:hidden;position:relative;background:#1c1333;width:auto;isolation:isolate}
+#postcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .55s,transform .8s var(--ease);transform:scale(1.055)}
+#postcard img.current{opacity:1;transform:scale(1)}
+#postcard figcaption{background:linear-gradient(transparent,#080617df);position:absolute;inset:auto 0 0;padding:19% 5% 5%;display:flex;gap:6px;align-items:center}
+#postcard button{width:42px;height:42px;flex:none;padding:0;font-size:21px;backdrop-filter:blur(10px)}
+#frame-name{margin-right:auto;font:500 clamp(17px,1.6vw,27px)/1.15 var(--display);text-shadow:0 1px 6px #000}
+#frame-name small{font:12px Arial;display:block;letter-spacing:.13em;margin-bottom:6px}
+@media(max-width:760px){
+  #travel em{display:block}
+  #explore{display:block;margin:0 auto 24px}
+  .trip-stats{font-size:13px;line-height:1.25;gap:16px;margin:20px 0}
+  .trip-stats span{display:block;flex:1}
+  .trip-stats span:last-child{flex:1.55}
+  .trip-stats b{display:block;font-size:32px;margin-bottom:6px}
+  .trip-panel{grid-template-columns:100%;gap:14px;padding:12px;border-radius:20px;top:74px}
+  #atlas-map{height:min(22svh,47vw);margin:6px auto}
+  #map-key:not([hidden]){font-size:12px;gap:2px 10px;margin-bottom:6px;justify-content:center}
+  .trip-panel button,#places{padding:9px 11px;font-size:13px}
+  .trip-controls small{font-size:12px}
+  .trip-controls{justify-content:center;gap:6px 14px}
+  #postcard{height:min(42svh,103vw);width:auto;max-width:100%}
+  #postcard button{width:36px;height:36px}
+}
+@media(max-width:420px){.trip-controls small{font-size:0}.trip-controls small:after{content:"Scroll ↓";font-size:12px}}
+@media(max-height:640px),(prefers-reduced-motion:reduce){
+  #journey.running{height:auto}
+  .trip-panel{position:relative;top:auto}
+  .trip-controls small{display:none}
+  #postcard{height:auto;width:100%;max-width:420px}
+}
+#guest-link:not([hidden]),.cs-button{border:1px solid #ffffff50;border-radius:40px;padding:11px 18px;font:500 15px var(--display)}
+#guest-link:not([hidden]){margin:0 22px 18px 0;background:var(--violet);color:var(--ink)}
+#couchsurfing{border-top:1px solid var(--rule);margin-top:clamp(70px,9vw,150px);padding-top:36px;text-align:center}
+.cs-head,.cs-footer,.cs-nav{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.cs-head{color:var(--muted);font-size:15px}
+.cs-head b{color:#ffba8c;font:500 18px var(--display)}
+#couchsurfing h3{margin:32px auto 12px;max-width:34ch;font-size:clamp(32px,4vw,68px);letter-spacing:-.045em;text-wrap:balance}
+#couchsurfing em{display:block;font:italic 300 1.08em var(--book);color:var(--violet)}
+.cs-credit{display:block;color:var(--violet);font:500 16px var(--display);margin-bottom:18px}
+.cs-intro{max-width:54ch;margin:auto;color:var(--muted);text-wrap:balance}
+.cs-wall{display:flex;flex-wrap:wrap;row-gap:22px;justify-content:center;align-items:center;padding:54px 0 44px;isolation:isolate}
+.cs-card{width:32%;position:relative;perspective:1100px;rotate:var(--tilt);transition:translate .3s,rotate .3s;flex:none}
+.cs-card:nth-child(3n+1){--tilt:-6deg}
+.cs-card:nth-child(3n+2){--tilt:3deg;z-index:1;top:-10px;margin:0 -1.5%}
+.cs-card:nth-child(3n){--tilt:-4deg}
+.cs-card:nth-child(4){--tilt:4deg}
+.cs-card:nth-child(5){--tilt:-3deg;top:4px}
+.cs-card:nth-child(6){--tilt:5deg}
+.cs-card:focus-visible,.cs-card:hover{z-index:2;translate:0 -8px;rotate:0deg}
+.cs-print{position:relative;display:block;aspect-ratio:1.13;transform-style:preserve-3d;transition:transform .65s var(--ease)}
+.cs-card[aria-pressed=true] .cs-print{transform:rotateY(180deg)}
+.cs-front,.cs-back{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff9ec;color:#271934;padding:4% 4% 0;backface-visibility:hidden;box-shadow:0 14px 24px #0006;border-radius:2px}
+.cs-front:before{content:"";position:absolute;top:-3%;left:34%;width:32%;height:9%;background:#e0cff6aa;rotate:-5deg}
+.cs-front img{width:100%;height:81%;object-fit:cover;object-position:var(--pos,center)}
+.cs-front span{display:grid;place-items:center;height:19%;font:italic 400 clamp(17px,1.85vw,32px) var(--book)}
+.cs-back{transform:rotateY(180deg);padding:8%;background:repeating-linear-gradient(#fff9ec 0 28px,#e4dfde 29px);font:italic 400 clamp(19px,2vw,33px)/1.24 var(--book);text-wrap:balance}
+.cs-actions{display:flex;align-items:center;justify-content:center;gap:18px;color:var(--muted);font-size:14px}
+.cs-button{color:var(--white)}
+.cs-button:hover{background:var(--violet);color:var(--ink)}
+.cs-book{margin:32px auto 24px;max-width:860px;display:grid;align-items:center}
+.cs-entry{grid-area:1/1;visibility:hidden;opacity:0;transition:opacity .45s,visibility .45s}
+.cs-entry.active{visibility:visible;opacity:1;transition-delay:.45s}
+.cs-front .keepsake{position:relative;width:100%;height:81%;overflow:hidden}
+.cs-front .keepsake img{position:absolute;inset:50% auto auto 50%;width:74.8%;height:134%;transform:translate(-50%,-50%) rotate(90deg);object-fit:contain;background:#241e20}
+.cs-book blockquote{margin:0 0 14px;font:300 clamp(23px,2.3vw,36px)/1.2 var(--book);text-wrap:balance}
+.cs-book cite{font:500 15px var(--display);color:var(--violet)}
+.cs-footer{border-top:1px solid var(--rule);padding-top:20px}
+.cs-nav{font-size:14px;color:var(--muted)}
+.cs-nav button{width:42px;height:42px;padding:0;font-size:20px}
+@media(max-width:760px){
+  #guest-link:not([hidden]){display:block;margin:0 auto 18px}
+  .cs-head,.cs-footer{justify-content:center;gap:10px 20px}
+  .cs-head{font-size:13px}
+  .cs-head b{width:100%}
+  .cs-wall{padding:34px 0 28px;row-gap:16px}
+  .cs-card{width:49%}
+  .cs-wall .cs-card:nth-child(odd){--tilt:-4deg;margin:0;top:0}
+  .cs-wall .cs-card:nth-child(even){--tilt:4deg;margin:0;top:0}
+  .cs-front span{font-size:clamp(14px,4vw,23px)}
+  .cs-back{font-size:clamp(13px,3.6vw,22px);line-height:1.12;padding:6%}
+  .cs-actions{gap:10px;flex-wrap:wrap}
+  .cs-footer{flex-direction:column;gap:22px}
+}
+.cs-long .cs-front span{font-size:clamp(15px,1.65vw,28px);line-height:1;text-wrap:balance}
+@media(min-width:761px){
+  .cs-quartet{max-width:74%;margin:auto}
+  .cs-quartet .cs-card{width:48%;margin:0;top:0}
+  .cs-quartet .cs-card:nth-child(3){--tilt:3deg}
+  .cs-quartet .cs-card:nth-child(4){--tilt:-4deg}
+  .cs-long .cs-front>img,.cs-long .cs-front .keepsake{height:76%}
+  .cs-long .cs-front span{height:24%}
+}
+.cs-wall .cs-card.cs-panorama{width:93%;--tilt:-1.5deg;margin:0;top:0}
+.cs-panorama .cs-print{aspect-ratio:1.9}
+.cs-panorama .cs-front{padding:1.5% 1.5% 0}
+.cs-panorama .cs-front img{height:86%;object-fit:contain}
+.cs-panorama .cs-front span{height:14%}
+.cs-panorama .cs-front:before{left:40%;width:20%;height:7%}
+@media(max-width:760px){
+  .cs-long .cs-front>img,.cs-long .cs-front .keepsake{height:73%}
+  .cs-long .cs-front span{height:27%}
+  .cs-long .cs-front span{font-size:clamp(12px,3.4vw,20px)}
+  .cs-wall .cs-card.cs-panorama{width:98%}
+}
 </style>
 </head>
 <body>
@@ -616,12 +750,14 @@ dialog[open]{display:grid;grid-template-rows:1fr auto;padding:64px 5vw 26px;gap:
         <svg id="dial" viewBox="-300 -300 600 600" role="group" aria-label="Choose an interest"></svg>
         <button id="spin" aria-label="Spin the wheel">Spin</button>
       </div>
-      <div class="landing" id="travel">
+      <div class="landing">
         <div aria-live="polite" aria-atomic="true">
           <p class="kicker" id="dial-count">After hours</p>
           <h3 id="interest">My hobbies<br>have <em>hobbies.</em></h3>
           <p class="body" id="detail">Spin the wheel or pick an interest.</p>
         </div>
+        <button id="guest-link" hidden>Open the guestbook ↓</button>
+        <button id="explore" hidden>Explore the map ↓</button>
         <aside class="records" aria-label="Ketan’s Spotify playlists" hidden>
           <a class="record-head" href="https://open.spotify.com/user/22ynoqy56uf3c5ajfbqsmj2va/playlists" target="_blank" rel="noopener noreferrer">
             <span class="sleeve" aria-hidden="true"></span>
@@ -659,6 +795,65 @@ dialog[open]{display:grid;grid-template-rows:1fr auto;padding:64px 5vw 26px;gap:
         <button class="textlink" id="again">Surprise me <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/></svg></button>
       </div>
     </div>
+    <article id="travel" hidden aria-labelledby="trip-title">
+      <h3 id="trip-title">Going places. <em>Sometimes airborne.</em></h3>
+      <div class="trip-stats">
+        <span><b id="state-total"></b> U.S. states</span>
+        <span><b id="country-total"></b> Countries</span>
+        <span><b>∞</b> Photos to get the perfect jump shot</span>
+      </div>
+      <div id="journey">
+        <div class="trip-panel">
+          <div class="atlas">
+            <div class="trip-tools">
+              <button id="world-view">World</button>
+              <button id="us-view">U.S.</button>
+              <select id="places" aria-label="Explore a destination"></select>
+            </div>
+            <svg id="atlas-map" aria-hidden="true" viewBox="0 0 1080 435"></svg>
+            <div id="map-key" hidden>
+              <span>Visited state</span><span>Travel stop</span>
+              <strong id="stop-name" aria-live="polite"></strong>
+            </div>
+            <div class="trip-controls">
+              <button id="shuffle">Jump somewhere ↗</button>
+              <small>Scroll through the jumps ↓</small>
+            </div>
+          </div>
+          <figure id="postcard">
+            <button id="play-jumps" aria-label="Pause slideshow"></button>
+            <figcaption>
+              <span id="frame-name" aria-live="off"></span>
+              <button id="prev-jump" aria-label="Previous jump">←</button>
+              <button id="next-jump" aria-label="Next jump">→</button>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </article>
+    <article id="couchsurfing" hidden aria-labelledby="cs-title">
+      <div class="cs-head">
+        <b>Couchsurfing</b><span>Member since 2017</span><span>13 references · 6 countries</span>
+      </div>
+      <h3 id="cs-title">“You have friends all over the world, <em>you just haven’t met them yet.”</em></h3>
+      <cite class="cs-credit">~ Couchsurfing</cite>
+      <p class="cs-intro">I’ll put the chai on. Tell me about home while we wait, and I’ll teach you a few salsa steps.</p>
+      <div class="cs-wall" role="group" aria-label="Couchsurfing snapshots"></div>
+      <div class="cs-actions">
+        <span>Tap a photo to flip it</span>
+        <button class="cs-button" id="cs-shuffle">Shuffle photos ↻</button>
+      </div>
+      <div class="cs-book" aria-live="off" aria-atomic="true"></div>
+      <div class="cs-footer">
+        <div class="cs-nav">
+          <button class="cs-button" id="cs-prev" aria-label="Previous reference">←</button>
+          <span id="cs-count"></span>
+          <button class="cs-button" id="cs-play" aria-label="Pause references">Ⅱ</button>
+          <button class="cs-button" id="cs-next" aria-label="Next reference">→</button>
+        </div>
+        <a class="textlink" href="https://www.couchsurfing.com/c/users/ketan-rajput" target="_blank" rel="noopener">View my Couchsurfing profile ↗</a>
+      </div>
+    </article>
   </section>
   <section class="chapter light" id="contact">
     <p class="kicker">Contact</p>
@@ -740,14 +935,14 @@ if(!reduced.matches && 'IntersectionObserver' in window) {
 
 // Each record supplies a label, its line icon and the story revealed by the wheel.
 const hobbies=[
-  ['Travel','M2 14 22 2 15 22 11 14 2 14 M11 14 22 2','I’ve visited 28 US states. A running joke became my longest photo series. New place, same jump.'],
+  ['Travel','M2 14 22 2 15 22 11 14 2 14 M11 14 22 2','New place, same jump. A running joke became my longest photo series.'],
   ['Spirituality','M12 19Q3 11 12 2Q21 11 12 19ZM12 20Q2 20 2 9Q7 10 9 14M12 20Q22 20 22 9Q17 10 15 14','Yoga and a little stillness are part of my daily routine.'],
   ['Pickleball','M10 14C7 11 6 8 8 6L12 2Q15 -1 20 4Q25 9 22 12L18 16C16 18 13 17 10 14ZM9 13L2 20L4 22L11 15ZM7 15L9 17M1 4a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0','I’m always up for a game. I’m still testing how much salsa footwork translates to the court.'],
   ['Dancing','M9 17V5L21 2V14M9 8 21 5M9 17a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0M21 14a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0','Salsa, bachata or merengue. Give me a beat and I’ll find the dance floor.'],
   ['Music & DJ','M2 15V12A10 10 0 0 1 22 12V15M2 13H7V21H4Q2 21 2 19ZM22 13H17V21H20Q22 21 22 19Z','I’m an amateur DJ. I love mixing across borders, weaving Punjabi beats into reggaeton and Indian classical melodies into electronic music. Check out my playlists on Spotify.'],
   ['Fish Keeping','M2 12Q9 1 17 11L22 6V18L17 13Q9 23 2 12ZM7 11h.2M11 7Q8 12 11 17','Some of the best color combinations in my sketchbook come from my aquarium.'],
   ['Volunteering','M12 21 3 12C-3 4 8 0 12 7C16 0 27 4 21 12Z','Which cause in your community could use an extra pair of hands?'],
-  ['Couchsurfing','M5 12V7Q5 4 9 4H15Q19 4 19 7V12M6 15H18V12A2.5 2.5 0 0 1 23 12V19H1V12A2.5 2.5 0 0 1 6 12ZM4 19V21M20 19V21','If I had one day in your city, where would you take me?']
+  ['Couchsurfing','M5 12V7Q5 4 9 4H15Q19 4 19 7V12M6 15H18V12A2.5 2.5 0 0 1 23 12V19H1V12A2.5 2.5 0 0 1 6 12ZM4 19V21M20 19V21','Since 2017, I’ve been meeting people from around the world without leaving my living room.']
 ];
 const dial=$('#dial'), step=360/hobbies.length;
 dial.innerHTML=hobbies.map(([name,icon],i)=>{
@@ -784,6 +979,12 @@ function choose(i,random=false,instant=false){
     $('#dial-count').textContent='After hours / 0'+(i+1);
     $('#interest').textContent=hobbies[i][0];
     $('#detail').textContent=hobbies[i][2];
+    $('#guest-link').hidden=$('#couchsurfing').hidden=i!==couchIndex;
+    if(i===couchIndex&&!$('.cs-card')){dealCards();buildGuestbook()}
+    scheduleNote();
+    $('#explore').hidden=$('#travel').hidden=i!==travelIndex;
+    if(i===travelIndex)loadTravel();
+    else clearTimeout(slideTimer);
     $('.records').hidden=i!==musicIndex;
     if(i===musicIndex) $('.record-list').scrollTop=0;
     $('#again').textContent='Spin again ↻';
@@ -800,14 +1001,342 @@ slices.forEach((slice,i)=>{
 });
 $('#spin').onclick=$('#again').onclick=()=>choose(Math.floor(Math.random()*hobbies.length),true);
 
-function openMusic(){
-  if(location.hash!=='#music') return;
-  choose(musicIndex,false,true);
-  $('.landing').scrollIntoView({block:'center',behavior:'instant'});
+// The map and photo sequence load only when Travel is selected.
+const travelIndex=hobbies.findIndex(([name])=>name==='Travel');
+const states='Alaska|Arizona|California|Colorado|Florida|Georgia|Illinois|Indiana|Massachusetts|Michigan|Minnesota|Missouri|Montana|Nevada|New Hampshire|New Jersey|New Mexico|New York|Ohio|Pennsylvania|South Carolina|Tennessee|Texas|Utah|Vermont|Virginia|Washington|Wyoming'.split('|');
+const countries=['Bahamas','Chile','Colombia','Dominican Republic','India','Mexico','Peru','United States'];
+const jumps=[
+  ['mumbai','Mumbai, India','India','Gateway of India'],
+  ['austin','Austin, Texas','Texas','the Texas State Capitol'],
+  ['dunes','Peru','Peru','a ridge of sand dunes'],
+  ['times-square','New York City','New York','Times Square'],
+  ['andes','Peru','Peru','the Andes'],
+  ['monument','Washington, D.C.','District of Columbia','the Washington Monument'],
+  ['utah','Utah','Utah','red sandstone cliffs'],
+  ['pier','Tampa Bay Pier, Florida','Florida','a sign prohibiting jumping off the pier']
+];
+const map=$('#atlas-map'),places=$('#places'),journey=$('#journey');
+let zoomFrame=0,frame=0,lastStep=0,offset=0,scope='world',place='',zoomed=false;
+// Positions use the Albers coordinates of images/atlas.svg.
+const stops=[
+  ['Alaska','Anchorage',113,544],['Alaska','Talkeetna',112,536],
+  ['Washington','Seattle',98,46],['California','San Francisco',35,262],
+  ['California','Los Angeles',87,363],['California','San Diego',100,397],
+  ['Nevada','Las Vegas',154,328],['Utah','Zion National Park',196,310],
+  ['Arizona','Page',222,324],['Colorado','Denver',343,274],
+  ['Wyoming','Yellowstone',264,155],['Texas','Austin',464,497],
+  ['Texas','Dallas',483,440],['Texas','Houston',511,509],
+  ['Minnesota','Minneapolis',542,161],['Minnesota','Duluth',559,119],
+  ['Missouri','St. Louis',600,304],['Missouri','Kansas City',523,296],
+  ['Illinois','Chicago',637,226],['Ohio','Cincinnati',698,284],
+  ['Tennessee','Nashville',666,355],['Georgia','Atlanta',715,405],
+  ['Georgia','Savannah',783,434],['South Carolina','Charleston',802,415],
+  ['Florida','Orlando',789,515],['Florida','Tampa Bay Pier',771,535],
+  ['Florida','Fort Lauderdale',823,564],['Florida','Miami',823,573],
+  ['Florida','Key West',795,605],['District of Columbia','Washington, D.C.',828,268],
+  ['Pennsylvania','Philadelphia',855,237],['New York','New York City',870,215],
+  ['Massachusetts','Boston',909,167]
+];
+const worldPins=[['India','',778,194],['Peru','',315,290],['Mexico','',240,194],
+  ['Chile','',325,355],['Colombia','',317,239],['United States','',246,138],
+  ['Bahamas','',309,180],['Dominican Republic','',329,198],['Puerto Rico','',342,200]];
+let city='',playing=!reduced.matches,inView=false,slideTimer;
+function scheduleJump(){
+  clearTimeout(slideTimer);
+  if(playing&&inView&&!document.hidden&&!$('#travel').hidden)
+    slideTimer=setTimeout(()=>showJump(frame+1),3000);
 }
-window.addEventListener('hashchange',openMusic);
-if(location.hash==='#music') window.addEventListener('load',openMusic);
-
+function setPlaying(on){
+  playing=on;
+  // Keep the card in place if a visitor pauses halfway through the scroll.
+  if(!$('#travel').hidden&&!reduced.matches&&innerHeight>640){
+    const progress=Math.max(0,86-journey.getBoundingClientRect().top);
+    journey.style.height=!on&&progress?Math.min(progress,innerHeight*1.9)+$('.trip-panel').offsetHeight+'px':'';
+  }else journey.style.height='';
+  journey.classList.toggle('running',on);
+  $('.trip-controls small').hidden=!on;
+  const button=$('#play-jumps');
+  button.textContent=on?'Ⅱ':'▶';
+  button.title=on?'Pause slideshow':'Play slideshow';
+  button.setAttribute('aria-label',button.title);
+  $('#frame-name').setAttribute('aria-live',on?'off':'polite');
+  scheduleJump();
+}
+new IntersectionObserver(([entry])=>{
+  inView=entry.intersectionRatio>=.35;
+  scheduleJump();
+},{threshold:.35}).observe($('#postcard'));
+document.addEventListener('visibilitychange',scheduleJump);
+reduced.addEventListener('change',()=>{if(reduced.matches)setPlaying(false)});
+$('#play-jumps').onclick=()=>setPlaying(!playing);
+function drawMap(){
+  const domestic=scope==='us';
+  $('#world-view').setAttribute('aria-pressed',!domestic);
+  $('#us-view').setAttribute('aria-pressed',domestic);
+  const list=domestic?[...states,'District of Columbia']:[...countries,'Puerto Rico'];
+  places.replaceChildren(new Option(domestic?'All states':'All places',''),...list.map(n=>new Option(n,n)));
+  $('#map-key').hidden=!domestic;
+  $('#stop-name').textContent=city;
+  if(domestic){
+    const cities=document.createElement('optgroup');
+    cities.label='Travel stops';
+    for(const [,label] of stops)cities.append(new Option(label,'@'+label));
+    places.append(cities);
+  }
+  places.value=city?'@'+city:place;
+  const group=map.querySelector('#'+scope);
+  if(!group)return;
+  for(const g of map.children)g.style.display=g===group?'':'none';
+  map.querySelectorAll('circle').forEach(c=>c.remove());
+  let target;
+  for(const path of group.querySelectorAll('path')){
+    const name=path.dataset.place;
+    path.classList.toggle('visited',list.includes(name));
+    path.classList.toggle('here',name===place);
+    if(name===place)target=path;
+  }
+  const bounds=domestic?[0,0,970,615]:[0,0,1080,435];
+  let view=bounds;
+  if(target&&zoomed){
+    const {x,y,width,height}=target.getBBox();
+    const w=Math.max(180,width*1.7,height*2.6);
+    if(w<bounds[2])view=[x+width/2-w/2,y+height/2-w/3,w,w*2/3];
+  }
+  const previous=map.getAttribute('viewBox').split(' ').map(Number);
+  cancelAnimationFrame(zoomFrame);
+  const start=performance.now();
+  function zoom(now){
+    const t=reduced.matches||!zoomed?1:Math.min(1,Math.max(0,(now-start)/550));
+    map.setAttribute('viewBox',view.map((n,i)=>n+(previous[i]-n)*(1-t)**3).join(' '));
+    if(t<1)zoomFrame=requestAnimationFrame(zoom);
+  }
+  zoom(start);
+  for(const [name,label,x,y] of domestic?stops:worldPins){
+    const dot=document.createElementNS(map.namespaceURI,'circle');
+    dot.dataset.place=name;
+    dot.dataset.city=label;
+    const current=label?label===city:name===place;
+    if(domestic)dot.classList.add('stop');
+    if(current)dot.classList.add('active-stop');
+    dot.setAttribute('cx',x);dot.setAttribute('cy',y);
+    dot.setAttribute('r',(current?11:domestic?7:5)*view[2]/970);
+    const title=document.createElementNS(map.namespaceURI,'title');
+    title.textContent=label?label+' · '+name:name;
+    dot.append(title);
+    group.append(dot);
+  }
+  if(!reduced.matches)group.animate([{opacity:.55},{opacity:1}],{duration:400});
+}
+function showJump(i,manual=true){
+  frame=(i+jumps.length)%jumps.length;
+  if(manual)offset=frame-lastStep;
+  const [file,title,location]=jumps[frame];
+  city=({'times-square':'New York City',austin:'Austin',monument:'Washington, D.C.',pier:'Tampa Bay Pier'})[file]||'';
+  scheduleJump();
+  all('#postcard img').forEach((img,n)=>{
+    img.classList.toggle('current',n===frame);
+    img.setAttribute('aria-hidden',n!==frame);
+  });
+  $('#frame-name').innerHTML='<small>0'+(frame+1)+' / 0'+jumps.length+'</small>'+title;
+  scope=!location||countries.includes(location)?'world':'us';
+  place=location;zoomed=false;
+  drawMap();
+}
+function pickPlace(name,label=''){
+  setPlaying(false);
+  if(name==='United States'){switchView('us');return}
+  const matches=jumps.map((j,i)=>j[2]===name?i:-1).filter(i=>i>=0);
+  if(name&&matches.length&&(!label||name==='Utah'||jumps[matches[0]][1].startsWith(label))){
+    showJump(matches[(matches.indexOf(frame)+1)%matches.length]);
+  }
+  city=label;
+  place=name;zoomed=!!name;
+  drawMap();
+}
+function switchView(next){
+  setPlaying(false);city='';scope=next;place='';zoomed=false;drawMap();
+}
+function loadTravel(){
+  setPlaying(playing);
+  if($('#postcard img'))return;
+  $('#state-total').textContent=states.length;
+  $('#country-total').textContent=countries.length;
+  for(const [file,,,scene] of jumps){
+    const img=new Image();
+    img.src='images/jump-'+file+'.jpg';
+    img.alt='Ketan jumping in front of '+scene;
+    $('#postcard').insertBefore(img,$('#postcard figcaption'));
+  }
+  showJump(0);
+  fetch('images/atlas.svg').then(r=>r.text()).then(data=>{
+    const svg=new DOMParser().parseFromString(data,'image/svg+xml');
+    for(const id of ['world','us'])map.append(svg.getElementById(id));
+    drawMap();
+  }).catch(()=>{map.style.display='none'});
+}
+$('#prev-jump').onclick=()=>showJump(frame-1);
+$('#next-jump').onclick=()=>showJump(frame+1);
+$('#shuffle').onclick=()=>showJump(frame+1+Math.floor(Math.random()*(jumps.length-1)));
+$('#world-view').onclick=()=>switchView('world');
+$('#us-view').onclick=()=>switchView('us');
+places.onpointerdown=()=>setPlaying(false);
+places.onchange=()=>{
+  const stop=stops.find(([,label])=>'@'+label===places.value);
+  if(stop)pickPlace(stop[0],stop[1]);
+  else pickPlace(places.value);
+};
+map.onclick=e=>{
+  const el=e.target.closest('.visited,circle');
+  if(el)pickPlace(el.dataset.place,el.dataset.city);
+  else if(zoomed)switchView(scope);
+};
+addEventListener('scroll',()=>{
+  if($('#travel').hidden||reduced.matches||innerHeight<=640)return;
+  const rect=journey.getBoundingClientRect();
+  const progress=Math.min(1,Math.max(0,(86-rect.top)/(1.9*innerHeight)));
+  const step=Math.round(progress*(jumps.length-1));
+  if(step!==lastStep){
+    lastStep=step;
+    if(playing)showJump(step+offset,false);
+    else offset=frame-step;
+  }
+},{passive:true});
+$('#explore').onclick=()=>$('#travel').scrollIntoView();
+// Snapshots and references are independent. A writer may not appear in the photos.
+const couchIndex=hobbies.findIndex(([name])=>name==='Couchsurfing');
+const snapshotSets=[
+  [
+    ['library','A few close friends','A group holding a Couchsurfing banner by the bookshelves','My favorite part of a meetup is the moment everyone starts making plans for the next one.'],
+    ['rainbow','Very serious people','Two friends making faces under a rainbow arch','There’s a very small window between “nice to meet you” and “let’s take a ridiculous selfie.”','50% 94%'],
+    ['crew','Roll call','A large Couchsurfing group on the beach','A beach full of people who all said yes to meeting strangers.'],
+    ['door','Jalay from New York','Two friends smiling in a doorway','Come on in. How do you take your chai?','50% 48%'],
+    ['sofas','Locos','A group gathered around the sofas','There’s always room for one more. Especially if someone’s willing to sit on the floor.'],
+    ['smiles','Paula C. from San José, Costa Rica','Ketan and a fellow traveler smiling for a selfie','Some people make you feel like you’ve known them for years.','50% 29%']
+  ],
+  [
+    ['night','After hours','Friends holding a Couchsurfing banner outdoors at night','One quick hello has a funny way of turning into a very late goodnight.'],
+    ['green','Lakhbir S. from New Haven, Connecticut','Two friends in green light','I promise the lighting looked perfectly normal at the time.','50% 40%'],
+    ['steps','The extended family','A crowd posing on outdoor steps','A group photo is a good way to find out who’s still looking for parking.'],
+    ['ride','Caroline B. from San Diego, California','Two friends taking a selfie in the car','You can have the front seat if I get the first song.','50% 20%'],
+    ['bench','Room for one more','A Couchsurfing group on benches with a banner','The hardest part of a group picture is convincing the photographer to get in it.'],
+    ['trio','Three’s company','Three friends outdoors in the sunshine','A selfie stick would help. So would a longer arm.','50% 46%']
+  ],
+  [
+    ['pals','Bandr from the UAE','Two friends taking a selfie indoors','There’s always that moment when you forget you just met.','50% 42%'],
+    ['sunshine','Beach buddies','A sunny selfie on the sand','When you live in Florida, showing someone around is a pretty good excuse for a beach day.'],
+    ['llama','Local guide','Ketan with a llama in the mountains','Excellent local knowledge. Very little interest in small talk.','50% 30%'],
+    ['beach','Everybody up!','A crowd jumping together on the beach','Getting everyone off the ground at once deserves its own Olympic medal.']
+  ],
+  [
+    ['dinner','New found friends','Two people smiling together at a table','My favorite question over dinner? What’s the first thing you want to eat when you get home?'],
+    ['road','Jorge from Colombia','Two friends in the car','Half the fun of a road trip is finding out what’s on someone else’s playlist.','50% 36%'],
+    ['perfect','André from Belgium','A traveler making an OK sign','This was André’s reaction after trying my Indian curry.','50% 40%'],
+    ['note','Amy J. & Loren H. · Minneapolis, MN','A handwritten thank-you note from Amy and Loren with Couchsurfing stickers','A little bit of Minnesota left behind in Florida.']
+  ]
+];
+const guestNotes=[
+  ['Chantell','United States','Ketan is always dancing, making these hilarious subtle jokes he thinks no one notices lol, and has a very relaxed go-with-flow attitude.'],
+  ['Paula C.','San José, Costa Rica',"Ketan's fantastic enthusiasm was one of the first things I noticed, because it even comes through in his messages!"],
+  ['Amy J.','Minneapolis, Minnesota','Ketan taught us how to order a Publix chicken tender sub (the local delicacy), and took us for a walk to see the local Hollywood nightlife.'],
+  ['Jalay','New York','He made me feel like home.'],
+  ['Loren H.','Minneapolis, Minnesota','I’m going to practice my ping pong skills over the winter so for the next time we’re near Miami, beware!'],
+  ['Caroline B.','San Diego, California','He picked me up from the airport and was instant good vibes.'],
+  ['André','Belgium',"Ketan was one of the most friendly and enthusiastic hosts I've had during my travels, driving me around to art fairs and dinners and honestly interested in who I was and what I was doing."],
+  ['Paula S.','Madrid, Spain','Thanks Couchsurfing, now they will be my friends forever!']
+];
+let noteIndex=0,nextSet=0,noteTimer,notesVisible=false,notesPlaying=!reduced.matches;
+function scheduleNote(){
+  clearTimeout(noteTimer);
+  if(notesPlaying&&notesVisible&&!document.hidden&&!$('#couchsurfing').hidden)
+    noteTimer=setTimeout(()=>showNote(noteIndex+1),8000);
+}
+function setNotesPlaying(on){
+  notesPlaying=on;
+  const button=$('#cs-play');
+  button.textContent=on?'Ⅱ':'▶';
+  button.title=on?'Pause references':'Play references';
+  button.setAttribute('aria-label',button.title);
+  $('.cs-book').setAttribute('aria-live',on?'off':'polite');
+  scheduleNote();
+}
+function buildGuestbook(){
+  // Stack all entries so the controls stay put as quote lengths change.
+  for(const [author,hometown,quote] of guestNotes){
+    const entry=document.createElement('div');
+    entry.className='cs-entry';
+    entry.innerHTML='<blockquote></blockquote><cite></cite>';
+    entry.querySelector('blockquote').textContent='“'+quote+'”';
+    entry.querySelector('cite').textContent=author+' · '+hometown;
+    $('.cs-book').append(entry);
+  }
+  setNotesPlaying(notesPlaying);
+  showNote(0);
+  new IntersectionObserver(([entry])=>{
+    notesVisible=entry.intersectionRatio>=.5;
+    scheduleNote();
+  },{threshold:.5}).observe($('.cs-book'));
+}
+function showNote(index){
+  noteIndex=(index+guestNotes.length)%guestNotes.length;
+  all('.cs-entry').forEach((entry,i)=>{
+    entry.classList.toggle('active',i===noteIndex);
+    entry.setAttribute('aria-hidden',i!==noteIndex);
+  });
+  $('#cs-count').textContent='Highlight '+(noteIndex+1)+' of '+guestNotes.length;
+  scheduleNote();
+}
+document.addEventListener('visibilitychange',scheduleNote);
+reduced.addEventListener('change',()=>{if(reduced.matches)setNotesPlaying(false)});
+$('#cs-play').onclick=()=>setNotesPlaying(!notesPlaying);
+function dealCards(){
+  const wall=$('.cs-wall');
+  const batch=snapshotSets[nextSet];
+  wall.classList.toggle('cs-quartet',batch.length===4&&!batch.some(([file])=>file==='beach'));
+  nextSet=(nextSet+1)%snapshotSets.length;
+  wall.replaceChildren();
+  batch.forEach(([file,caption,alt,note,pos],i)=>{
+    const card=document.createElement('button');
+    card.className='cs-card';
+    if(file==='beach')card.classList.add('cs-panorama');
+    if(caption.length>23)card.classList.add('cs-long');
+    card.setAttribute('aria-pressed','false');
+    card.setAttribute('aria-label',caption+'. '+alt+'. Flip photo');
+    card.innerHTML='<span class="cs-print"><span class="cs-front"><img alt=""><span></span></span><span class="cs-back"></span></span>';
+    const img=card.querySelector('img');
+    img.src='images/cs-'+file+'.jpg';
+    if(file==='note'){
+      const sleeve=document.createElement('div');
+      sleeve.className='keepsake';
+      img.replaceWith(sleeve);
+      sleeve.append(img);
+    }
+    if(pos)card.style.setProperty('--pos',pos);
+    card.querySelector('.cs-front span').textContent=caption;
+    card.querySelector('.cs-back').append(note);
+    card.onclick=()=>{
+      const back=card.getAttribute('aria-pressed')==='false';
+      card.setAttribute('aria-pressed',back);
+      card.setAttribute('aria-label',back?note+' Show photo':caption+'. '+alt+'. Flip photo');
+    };
+    wall.append(card);
+    if(!reduced.matches)card.animate([{opacity:0,transform:'translateY(12px) rotate(-5deg)'},{opacity:1,transform:'none'}],{duration:400,delay:i*65,fill:'backwards'});
+  });
+  wall.scrollLeft=0;
+}
+$('#cs-prev').onclick=()=>showNote(noteIndex-1);
+$('#cs-next').onclick=()=>showNote(noteIndex+1);
+$('#cs-shuffle').onclick=dealCards;
+$('#guest-link').onclick=()=>$('#couchsurfing').scrollIntoView();
+function openInterest(){
+  const views={'#travel':travelIndex,'#couchsurfing':couchIndex,'#music':musicIndex};
+  const index=views[location.hash];
+  if(index===undefined)return;
+  choose(index,false,true);
+  const music=index===musicIndex;
+  $(music?'.landing':location.hash).scrollIntoView({block:music?'center':'start',behavior:'instant'});
+}
+window.addEventListener('hashchange',openInterest);
+window.addEventListener('load',openInterest);
 // Native horizontal scrolling keeps touch, trackpad and keyboard navigation in sync.
 const rail=$('.rail'), photos=all('.rail .frame');
 let selected=0;
