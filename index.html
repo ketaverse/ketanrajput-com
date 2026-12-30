@@ -160,7 +160,7 @@ h3{font:500 clamp(30px,3vw,50px)/1.1 var(--display);letter-spacing:-.033em}
 .profile-copy{grid-area:1/1;padding-block:60px;z-index:1}
 .portrait{grid-area:1/2;position:relative;align-self:end;aspect-ratio:1/1.21;isolation:isolate}
 .portrait::before{content:"";position:absolute;inset:15% 4% auto;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 65% 22%,#9772ef,#50269e 58%,#2a145e)}
-.portrait img{position:absolute;bottom:0;left:8%;width:84%;height:auto}
+.portrait .original{position:absolute;top:auto;bottom:0;left:4%;width:92%;height:auto;overflow:hidden}
 .portrait svg{position:absolute;width:140%;max-width:none;left:-20%;top:0;overflow:visible}
 .portrait .orbit-track{z-index:-1;pointer-events:none}
 @media(max-width:720px){
@@ -562,7 +562,14 @@ dialog[open]{display:grid;grid-template-rows:1fr auto;padding:64px 5vw 26px;gap:
           <use href="#spark" x="148" y="108" width="15" height="15" color="#5832a9"/>
           <use href="#spark" x="535" y="168" width="24" height="24" color="white"/>
         </svg>
-        <img src="images/k10-studio.png" alt="Black-and-white portrait of Ketan Rajput in a Key West Florida hoodie" width="1086" height="1448" loading="lazy">
+        <svg class="original" viewBox="0 0 1200 1600" role="img" aria-label="Ketan Rajput smiling in a Key West Florida hoodie">
+          <defs>
+            <clipPath id="portrait-edge">
+              <path d="M0 1600L7 1480Q25 1310 75 1199Q122 1104 167 1077Q205 1055 260 1033Q265 1010 285 995Q279 951 304 942L330 928Q347 898 377 911Q395 895 469 892L465 838Q445 803 440 743Q416 752 409 693Q400 607 425 613L443 619Q444 601 449 571L451 512Q458 495 474 477Q483 427 540 398L579 370Q587 359 618 361Q652 330 695 360Q720 361 734 400Q775 445 766 491Q791 546 783 581L781 671Q815 639 779 734Q784 810 740 875Q748 888 770 888Q816 912 801 950Q869 965 975 1025Q1048 1065 1075 1244Q1128 1288 1133 1346Q1155 1354 1153 1372Q1171 1389 1169 1408Q1193 1417 1200 1461V1600Z"/>
+            </clipPath>
+          </defs>
+          <image href="images/k10.jpg" width="1200" height="1600" clip-path="url(#portrait-edge)"/>
+        </svg>
         <svg class="orbit-track" viewBox="0 0 700 545" aria-hidden="true">
           <g transform="rotate(-23 350 338)">
             <path d="M9 338a341 104 0 0 0 682 0" fill="none" stroke="#6036aa" stroke-width="1.3"/>
