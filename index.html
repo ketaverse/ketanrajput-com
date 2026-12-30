@@ -151,6 +151,25 @@ h3{font:500 clamp(30px,3vw,50px)/1.1 var(--display);letter-spacing:-.033em}
 .gallery .frame:hover img{scale:1.05;transition:scale .7s var(--ease)}
 .gallery .frame img{transition:scale .7s var(--ease)}
 .artnote{display:block;color:var(--muted);max-width:47ch;margin-top:13px;font-size:16px;line-height:1.55}
+#about{padding-top:0}
+.profile{margin-inline:calc(-1 * var(--pad));padding-inline:var(--pad);display:grid;grid-template-columns:49% 51%;align-items:center;overflow:hidden;color:#1a1128;background:linear-gradient(114deg,#efe9fb,#d5c2fa 60%,#ac90ed)}
+#about > .kicker{margin-top:clamp(84px,9vw,150px)}
+.profile h2{font-size:min(7.7vw,125px)}
+.profile h2 em{color:#5634a0}
+.profile .lead{margin-top:28px;max-width:25ch;line-height:1.35;color:#34284b}
+.profile-copy{grid-area:1/1;padding-block:60px;z-index:1}
+.portrait{grid-area:1/2;position:relative;align-self:end;aspect-ratio:1/1.21;isolation:isolate}
+.portrait::before{content:"";position:absolute;inset:15% 4% auto;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 65% 22%,#9772ef,#50269e 58%,#2a145e)}
+.portrait img{position:absolute;bottom:0;left:8%;width:84%;height:auto}
+.portrait svg{position:absolute;width:140%;max-width:none;left:-20%;top:0;overflow:visible}
+.portrait .orbit-track{z-index:-1;pointer-events:none}
+@media(max-width:720px){
+  .profile{grid-template-columns:100%;text-align:center}
+  .profile-copy{padding:66px 0 0}
+  .profile h2{font-size:14vw}
+  .profile .lead{margin:20px auto 0;font-size:clamp(21px,5.6vw,26px)}
+  .portrait{grid-area:2/1;width:min(91%,395px);justify-self:center}
+}
 #about{background:radial-gradient(ellipse at 10% 100%,#251b3c,transparent 65%),var(--ink)}
 #mentoring{padding-block:clamp(108px,12vw,204px);text-align:center;background:#171226}
 #mentoring .kicker{justify-content:center}
@@ -298,7 +317,7 @@ dialog[open]{display:grid;grid-template-rows:1fr auto;padding:64px 5vw 26px;gap:
 .dictionary p:last-child{color:white;font:300 clamp(21px,1.8vw,30px)/1.25 var(--book)}
 .pastimes{display:grid;grid-template-columns:1.15fr 1fr;gap:7%;margin-top:52px}
 .artist-note{margin-bottom:26px;max-width:55ch;font:300 clamp(22px,2vw,32px)/1.35 var(--book);text-wrap:pretty}
-.pastimes{align-items:center;margin-top:clamp(84px,9vw,150px)}
+.pastimes{align-items:center;margin-top:0}
 .wheel{position:relative;width:min(100%,610px);justify-self:center;isolation:isolate;border-radius:50%;background:#241832;box-shadow:0 0 80px #9c60ff24,inset 0 0 0 1px #cdbaf780}
 .wheel:before{content:"";position:absolute;inset:1.3%;border:2px dotted #cdacff96;border-radius:50%;pointer-events:none}
 .wheel:after{content:"";position:absolute;top:-2%;left:46.5%;width:7%;height:10%;background:#ffdf91;clip-path:polygon(50% 100%,4% 22%,22% 0,78% 0,96% 22%)}
@@ -490,11 +509,11 @@ dialog[open]{display:grid;grid-template-rows:1fr auto;padding:64px 5vw 26px;gap:
     <div class="gallery">
       <a class="frame reveal" href="images/butterflies.jpg" data-title="Where Her Wings Begin">
         <span class="picture"><img src="images/butterflies.jpg" alt="Color pencil and charcoal drawing of a woman with butterflies across her back" loading="lazy" width="1085" height="1400"></span>
-        <span class="caption">Where Her Wings Begin <small>Color pencil &amp; charcoal</small></span><span class="artnote">I spent months building up the light on her back, one layer of charcoal at a time.</span>
+        <span class="caption">Where Her Wings Begin <small>Color pencil &amp; charcoal</small></span><span class="artnote">A meditation on the fleeting nature of beauty. Against the stillness of a woman drawn in charcoal, color rests on wings that could lift away at any moment.</span>
       </a>
       <a class="frame reveal" href="images/blue-eye.jpg" data-title="The Color of a Glance">
         <span class="picture"><img src="images/blue-eye.jpg" alt="Color pencil drawing of a face with a blue butterfly on the cheek" loading="lazy" width="1364" height="1400"></span>
-        <span class="caption">The Color of a Glance <small>Color pencil</small></span><span class="artnote">I see the same branching patterns in an iris, a butterfly’s wing and the neurons in our brains.</span>
+        <span class="caption">The Color of a Glance <small>Color pencil</small></span><span class="artnote">The branching lines of an iris and a butterfly’s wing recall the paths of neurons, tracing the split second between seeing and feeling.</span>
       </a>
       <a class="frame reveal" href="images/krishna.jpg" data-title="Krishna">
         <span class="picture"><img src="images/krishna.jpg" alt="Oil painting of Krishna with a flute" loading="lazy" width="1050" height="1400"></span>
@@ -532,12 +551,33 @@ dialog[open]{display:grid;grid-template-rows:1fr auto;padding:64px 5vw 26px;gap:
     </div>
   </section>
   <section class="chapter" id="about">
-    <p class="kicker">05 &nbsp; / &nbsp; Life outside work</p>
-    <div class="split reveal">
-      <h2>Call me <em>K10.</em></h2>
-      <p class="lead">I grew up in India and now live in sunny Fort Lauderdale, Florida. Family and yoga keep me grounded. Curiosity keeps my calendar full.</p>
+    <div class="profile">
+      <div class="portrait reveal">
+        <svg viewBox="0 0 700 545" aria-hidden="true">
+          <g fill="none" stroke="#6036aa" stroke-opacity=".52">
+            <circle cx="350" cy="312" r="246"/>
+            <ellipse cx="350" cy="338" rx="341" ry="104" transform="rotate(-23 350 338)"/>
+          </g>
+          <use href="#spark" x="105" y="116" width="39" height="39" color="#5832a9"/>
+          <use href="#spark" x="148" y="108" width="15" height="15" color="#5832a9"/>
+          <use href="#spark" x="535" y="168" width="24" height="24" color="white"/>
+        </svg>
+        <img src="images/k10-studio.png" alt="Black-and-white portrait of Ketan Rajput in a Key West Florida hoodie" width="1086" height="1448" loading="lazy">
+        <svg class="orbit-track" viewBox="0 0 700 545" aria-hidden="true">
+          <g transform="rotate(-23 350 338)">
+            <path d="M9 338a341 104 0 0 0 682 0" fill="none" stroke="#6036aa" stroke-width="1.3"/>
+            <circle cx="92" cy="406" r="6" fill="#6036aa"/>
+          </g>
+          <use href="#spark" x="534" y="319" width="36" height="36" color="#faf4ff"/>
+        </svg>
+      </div>
+      <div class="profile-copy reveal">
+        <h2>Call me <em>K10.</em></h2>
+        <p class="lead">I grew up in India and now live in sunny Fort Lauderdale, Florida. Family and yoga keep me grounded. Curiosity keeps my calendar full.</p>
+      </div>
     </div>
-    <div class="pastimes reveal" id="also">
+    <p class="kicker" id="also">05 &nbsp; / &nbsp; Life outside work</p>
+    <div class="pastimes reveal">
       <div class="wheel">
         <svg id="dial" viewBox="-300 -300 600 600" role="group" aria-label="Choose an interest"></svg>
         <button id="spin" aria-label="Spin the wheel">Spin</button>
