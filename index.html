@@ -87,21 +87,18 @@ h1 em{display:block;color:var(--violet);font:italic 300 1.065em/.94 var(--book);
 @keyframes precess{to{transform:rotate(-14deg) scale(.96)}}
 .paused :is(#sculpture,.orbits),.away :is(#sculpture,.orbits){animation-play-state:paused}
 .hero-bottom{position:absolute;bottom:clamp(26px,5.6vh,75px);left:var(--pad);right:var(--pad);display:flex;align-items:center;justify-content:space-between}
-.explore,.controls,.note{display:flex;align-items:center}
+.explore,.controls{display:flex;align-items:center}
 .explore{gap:15px;font:500 15px var(--display)}
 .controls[hidden]{display:none}
 .controls{gap:10px}
 .controls .round{width:42px;height:42px}
 #scene-name{font:italic 400 21px var(--book);padding:5px 12px 0 0}
-.note{gap:8px;color:#bab4cc;font:12px/1 Arial;letter-spacing:.06em;margin-right:6px;font-variant-numeric:tabular-nums}
-.note i{width:32px;height:1px;background:#8b809f}
-.note b{color:var(--white);font-weight:400}
 #motion{display:grid;place-items:center;width:40px;height:42px}
 #motion svg{width:17px}
 #motion:hover{color:var(--violet)}
 /* Chapters */
-.chapter{padding:clamp(80px,9vw,155px) var(--pad)}
-.chapter .kicker{margin-bottom:clamp(32px,4vw,72px);color:var(--violet)}
+.chapter{padding:clamp(104px,11.5vw,200px) var(--pad)}
+.chapter .kicker{margin-bottom:clamp(44px,5vw,90px);color:var(--violet)}
 h2{font:500 clamp(62px,7.5vw,132px)/.98 var(--display);letter-spacing:-.03em}
 h2 em{font:italic 300 1.06em/1 var(--book);letter-spacing:-.035em}
 h3{font:500 clamp(30px,3vw,50px)/1.1 var(--display);letter-spacing:-.033em}
@@ -134,6 +131,9 @@ h3{font:500 clamp(30px,3vw,50px)/1.1 var(--display);letter-spacing:-.033em}
 .frames figcaption a:hover{text-decoration:underline}
 .links{display:flex;flex-wrap:wrap;gap:22px 34px;align-items:center}
 #artwork{background:#e8e2f2}
+#artwork h2{font-size:min(5.45vw,89px);white-space:nowrap}
+#artwork h2 strong{font-weight:700}
+@media(max-width:840px){#artwork h2{font-size:10.7vw}}
 .gallery{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(28px,4vw,80px) 2vw;margin:6vw 0 54px;align-items:start}
 .gallery .frame:nth-child(-n+2){grid-column:span 3}
 .gallery .picture{aspect-ratio:4/5}
@@ -152,7 +152,7 @@ h3{font:500 clamp(30px,3vw,50px)/1.1 var(--display);letter-spacing:-.033em}
 .gallery .frame img{transition:scale .7s var(--ease)}
 .artnote{display:block;color:var(--muted);max-width:47ch;margin-top:13px;font-size:16px;line-height:1.55}
 #about{background:radial-gradient(ellipse at 10% 100%,#251b3c,transparent 65%),var(--ink)}
-#mentoring{padding-block:clamp(85px,10vw,174px);text-align:center;background:#171226}
+#mentoring{padding-block:clamp(108px,12vw,204px);text-align:center;background:#171226}
 #mentoring .kicker{justify-content:center}
 #mentoring .kicker:after{content:"";width:36px;height:1px;background:currentColor}
 #mentoring h2{max-width:21ch;margin:auto;font:300 clamp(44px,5.7vw,102px)/1.04 var(--book);letter-spacing:-.04em;text-wrap:balance}
@@ -167,12 +167,19 @@ footer{border-top:1px solid var(--rule);padding-top:26px;margin-top:clamp(60px,9
 footer a{display:flex;align-items:center;gap:6px}
 footer a:hover{text-decoration:underline}
 /* Photography and pull quotes */
-.thought{margin:clamp(40px,5vw,84px) auto 0;padding:clamp(24px,3vw,50px) 4%;border-block:1px solid var(--rule);font:300 clamp(23px,2.3vw,40px)/1.24 var(--book);text-align:center;text-wrap:balance}
-.thought cite{display:block;font:500 13px var(--display);margin-top:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.thought em,.rail-head em{color:var(--violet)}
-.light .thought em{color:#624296}
-#photography h2{font-size:clamp(48px,7.7vw,140px)}
-.collection{margin:60px 0 36px}
+.thought,#mentor-title{--accent:var(--violet)}
+.light .thought{--accent:#70429d}
+.thought{margin:clamp(76px,8vw,138px) auto 0;max-width:38ch;font:300 clamp(29px,3.25vw,54px)/1.16 var(--book);letter-spacing:-.022em;text-align:center;text-wrap:balance}
+.thought::before,#mentor-title::before{
+  content:"";display:block;width:clamp(42px,4vw,68px);aspect-ratio:4/3;margin:0 auto 26px;background:var(--accent);
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 48'%3E%3Cpath d='M28 0C9 6 0 19 0 33a14 14 0 1 0 15-14Q18 10 30 5ZM62 0C43 6 34 19 34 33a14 14 0 1 0 15-14Q52 10 64 5Z'/%3E%3C/svg%3E") center/contain no-repeat
+}
+.thought cite{display:flex;align-items:center;justify-content:center;gap:16px;font:500 12px var(--display);margin-top:26px;letter-spacing:.15em;text-transform:uppercase;color:var(--accent)}
+.thought cite::before,.thought cite::after{content:"";height:1px;width:36px;background:currentColor;opacity:.55}
+.thought em{color:var(--accent);font-weight:400}
+.rail-head em{color:var(--violet)}
+.thought + :is(.frames,.practices,.gallery){margin-top:clamp(76px,8vw,138px)}
+.collection{margin:clamp(80px,8vw,140px) 0 48px}
 .rail-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px;flex-wrap:wrap}
 .rail-head em{font:italic 300 1.08em var(--book)}
 #position{font:500 14px var(--display);color:var(--muted);font-variant-numeric:tabular-nums;margin-right:10px}
@@ -263,7 +270,6 @@ dialog[open]{display:grid;grid-template-rows:1fr auto;padding:64px 5vw 26px;gap:
   .explore{font-size:13px;gap:9px}
   .round,.controls .round{width:39px;height:39px}
   .controls{gap:6px}
-  .note{display:none}
   #scene-name{font-size:18px;padding-right:4px}
   #motion{width:30px}
   .frames{grid-template-columns:1fr;gap:48px}
@@ -292,7 +298,7 @@ dialog[open]{display:grid;grid-template-rows:1fr auto;padding:64px 5vw 26px;gap:
 .dictionary p:last-child{color:white;font:300 clamp(21px,1.8vw,30px)/1.25 var(--book)}
 .pastimes{display:grid;grid-template-columns:1.15fr 1fr;gap:7%;margin-top:52px}
 .artist-note{margin-bottom:26px;max-width:55ch;font:300 clamp(22px,2vw,32px)/1.35 var(--book);text-wrap:pretty}
-.pastimes{align-items:center;margin-top:clamp(65px,7vw,112px)}
+.pastimes{align-items:center;margin-top:clamp(84px,9vw,150px)}
 .wheel{position:relative;width:min(100%,610px);justify-self:center;isolation:isolate;border-radius:50%;background:#241832;box-shadow:0 0 80px #9c60ff24,inset 0 0 0 1px #cdbaf780}
 .wheel:before{content:"";position:absolute;inset:1.3%;border:2px dotted #cdacff96;border-radius:50%;pointer-events:none}
 .wheel:after{content:"";position:absolute;top:-2%;left:46.5%;width:7%;height:10%;background:#ffdf91;clip-path:polygon(50% 100%,4% 22%,22% 0,78% 0,96% 22%)}
@@ -346,7 +352,7 @@ dialog[open]{display:grid;grid-template-rows:1fr auto;padding:64px 5vw 26px;gap:
   <a href="#top" class="brand" aria-label="Ketaverse home"><svg class="mark" aria-hidden="true"><use href="#logo"/></svg>Ketaverse</a>
   <nav id="nav" aria-label="Chapters">
     <a href="#design">Design</a><a href="#photography">Photography</a><a href="#artwork">Art</a>
-    <a href="#mentoring">Mentoring</a><a href="#about">Life</a>
+    <a href="#about">Life</a>
   </nav>
   <a href="#contact" class="hello">Say hello <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
   <button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
@@ -385,7 +391,6 @@ dialog[open]{display:grid;grid-template-rows:1fr auto;padding:64px 5vw 26px;gap:
       <a class="explore" href="#design"><span class="round"><svg class="icon" aria-hidden="true" style="transform:rotate(90deg)"><use href="#arrow"/></svg></span>Scroll to explore</a>
       <div class="controls" role="group" aria-label="Interactive artwork" hidden>
         <button id="motion" aria-label="Pause motion"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="2.7"/></svg></button>
-        <span class="note" aria-hidden="true"><b id="count">01</b><i></i>03</span>
         <span id="scene-name">Orbit</span>
         <button class="round" aria-label="Previous animation" id="previous"><svg class="icon" style="transform:rotate(180deg)" aria-hidden="true"><use href="#arrow"/></svg></button>
         <button class="round" aria-label="Next animation" id="next"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
@@ -398,7 +403,7 @@ dialog[open]{display:grid;grid-template-rows:1fr auto;padding:64px 5vw 26px;gap:
       <h2>Designing<br>for <em>clarity.</em></h2>
       <p class="lead">For a decade, I’ve designed products and led teams across insurance, healthcare, wellness, food and dairy, and telecom. I help people make sense of their options and decide what to do next.</p>
     </div>
-    <blockquote class="thought reveal">“Design is not just what it looks like and feels like. <em>Design is how it works.</em>”<cite>Steve Jobs</cite></blockquote>
+    <blockquote class="thought reveal">Design is not just what it looks like and feels like. <em>Design is how it works.</em><cite>Steve Jobs</cite></blockquote>
     <div class="practices">
       <a class="hills reveal" href="https://www.alignrock.com" aria-label="Visit Align Rock">
         <svg viewBox="0 0 600 540" preserveAspectRatio="none" aria-hidden="true">
@@ -437,37 +442,35 @@ dialog[open]{display:grid;grid-template-rows:1fr auto;padding:64px 5vw 26px;gap:
       </div>
       <p class="lead">I borrowed a camera in 2007 to capture the big moments. I kept getting distracted by the edges of the frame. That’s where I found my favourite shots.</p>
     </div>
-    <blockquote class="thought reveal">“Photography is an art of observation. It has little to do with the things you see and everything to do with <em>the way you see them.</em>”<cite>Elliott Erwitt</cite></blockquote>
+    <blockquote class="thought reveal">Photography is an art of observation. It has little to do with the things you see and everything to do with <em>the way you see them.</em><cite>Elliott Erwitt</cite></blockquote>
     <div class="frames">
       <figure class="reveal">
         <a class="frame" href="images/unsplash-dance.jpg" data-title="On stage"><span class="picture"><img src="images/unsplash-dance.jpg" alt="Four dancers moving across a dark stage in black and white" loading="lazy" width="2000" height="1333"></span></a>
         <figcaption><div class="caption">On stage <small>11M+ views · 50K+ downloads</small></div><a href="https://unsplash.com/photos/four-women-dancing-grayscale-photography-n-g7dgwNZg4">View on Unsplash <svg aria-hidden="true" class="icon"><use href="#out"/></svg></a></figcaption>
       </figure>
       <figure class="reveal">
-        <a class="frame" href="images/unsplash-holi.jpg" data-title="Holi"><span class="picture"><img src="images/unsplash-holi.jpg" alt="A smiling woman carrying a child, both covered in colourful Holi powder" loading="lazy" width="2000" height="1333"></span></a>
+        <a class="frame" href="images/unsplash-holi.jpg" data-title="Holi"><span class="picture"><img src="images/unsplash-holi.jpg" alt="A smiling woman carrying a child, both covered in colorful Holi powder" loading="lazy" width="2000" height="1333"></span></a>
         <figcaption><div class="caption">Holi <small>8M+ views · 35K+ downloads</small></div><a href="https://unsplash.com/photos/woman-carrying-child-on-color-run-oStsWdLWFzA">View on Unsplash <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a></figcaption>
       </figure>
     </div>
     <div class="collection reveal" role="region" aria-roledescription="carousel" aria-label="Selected Flickr photographs">
       <div class="rail-head">
-        <h3>From my <em>photostream.</em></h3>
+        <h3>Moments I’ve <em>captured.</em></h3>
         <div class="controls">
-          <span id="position" aria-live="polite">01 / 12</span>
+          <span id="position" aria-live="polite">01 / 10</span>
           <button class="round" id="earlier" aria-label="Previous photograph"><svg class="icon" style="transform:rotate(180deg)" aria-hidden="true"><use href="#arrow"/></svg></button>
           <button class="round" id="later" aria-label="Next photograph"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
         </div>
       </div>
       <div class="rail" tabindex="0" aria-label="Swipe or use the arrow keys to browse">
-        <a class="frame" href="images/flickr-32702193114.jpg" data-title="Holi in the air"><span class="picture"><img src="images/flickr-32702193114.jpg" width="1024" height="683" alt="Hands raised beneath a cloud of coloured powder" loading="lazy"></span></a>
+        <a class="frame" href="images/flickr-26178297620.jpg" data-title="Front row"><span class="picture"><img src="images/flickr-26178297620.jpg" width="1024" height="683" alt="A performer reaching toward the crowd in black and white" loading="lazy"></span></a>
+        <a class="frame" href="images/flickr-32702193114.jpg" data-title="Holi in the air"><span class="picture"><img src="images/flickr-32702193114.jpg" width="1024" height="683" alt="Hands raised beneath a cloud of colored powder" loading="lazy"></span></a>
         <a class="frame" href="images/flickr-21664448384.jpg" data-title="Balance"><span class="picture"><img src="images/flickr-21664448384.jpg" width="1024" height="683" alt="A dancer balancing on one leg under a spotlight" loading="lazy"></span></a>
         <a class="frame" href="images/flickr-25188046730.jpg" data-title="Breaking waves"><span class="picture"><img src="images/flickr-25188046730.jpg" width="1024" height="683" alt="White surf washing over dark rocks" loading="lazy"></span></a>
         <a class="frame" href="images/flickr-25911362263.jpg" data-title="In step"><span class="picture"><img src="images/flickr-25911362263.jpg" width="762" height="1024" alt="Two dancers in gold and pink costumes under violet stage lights" loading="lazy"></span></a>
         <a class="frame" href="images/flickr-43261048212.jpg" data-title="Under cover"><span class="picture"><img src="images/flickr-43261048212.jpg" width="1024" height="683" alt="A striped butterfly among green leaves" loading="lazy"></span></a>
         <a class="frame" href="images/flickr-25223122566.jpg" data-title="Water polo"><span class="picture"><img src="images/flickr-25223122566.jpg" width="1024" height="683" alt="Players reaching for the ball in a turquoise pool" loading="lazy"></span></a>
-        <a class="frame" href="images/flickr-26178297620.jpg" data-title="Front row"><span class="picture"><img src="images/flickr-26178297620.jpg" width="1024" height="683" alt="A performer reaching toward the crowd in black and white" loading="lazy"></span></a>
         <a class="frame" href="images/flickr-42406465135.jpg" data-title="Scarlet"><span class="picture"><img src="images/flickr-42406465135.jpg" width="1024" height="683" alt="Close-up of a red macaw against green leaves" loading="lazy"></span></a>
-        <a class="frame" href="images/flickr-21384656611.jpg" data-title="Market colours"><span class="picture"><img src="images/flickr-21384656611.jpg" width="768" height="1024" alt="Rows of yellow, green and red peppers" loading="lazy"></span></a>
-        <a class="frame" href="images/flickr-21379128151.jpg" data-title="The long way home"><span class="picture"><img src="images/flickr-21379128151.jpg" width="1024" height="1024" alt="A winding road through the hills" loading="lazy"></span></a>
         <a class="frame" href="images/flickr-35276797684.jpg" data-title="Last light"><span class="picture"><img src="images/flickr-35276797684.jpg" width="1024" height="227" alt="A panoramic stretch of coastline at dusk" loading="lazy"></span></a>
         <a class="frame" href="images/flickr-28723994204.jpg" data-title="At sunset"><span class="picture"><img src="images/flickr-28723994204.jpg" width="1024" height="1024" alt="Grasses silhouetted against the setting sun" loading="lazy"></span></a>
       </div>
@@ -480,30 +483,30 @@ dialog[open]{display:grid;grid-template-rows:1fr auto;padding:64px 5vw 26px;gap:
   <section class="chapter light" id="artwork">
     <p class="kicker">03 &nbsp; / &nbsp; Drawing &amp; painting</p>
     <div class="split reveal">
-      <h2>The Psyche<br><em>Artist.</em></h2>
-      <p class="lead">Art is one of our oldest forms of expression. To me, it’s a universal language. A handprint on a cave wall still says, “I was here.”</p>
+      <h2>The <strong>Psyche</strong><em>Artist.</em></h2>
+      <p class="lead">Art is a universal language. For me, it begins where mind, body and spirit meet. I give my thoughts a shape and my feelings a color so you can see what it’s like inside my head.</p>
     </div>
-    <blockquote class="thought reveal" cite="https://www.goodreads.com/quotes/7942175-art-enables-us-to-find-ourselves-and-lose-ourselves-at">“Art enables us to <em>find ourselves</em> and <em>lose ourselves</em> at the same time.”<cite>Thomas Merton</cite></blockquote>
+    <blockquote class="thought reveal" cite="https://www.goodreads.com/quotes/7942175-art-enables-us-to-find-ourselves-and-lose-ourselves-at">Art enables us to <em>find ourselves</em> and <em>lose ourselves</em> at the same time.<cite>Thomas Merton</cite></blockquote>
     <div class="gallery">
-      <a class="frame reveal" href="images/butterflies.jpg" data-title="Butterflies">
-        <span class="picture"><img src="images/butterflies.jpg" alt="Colour pencil and charcoal drawing of a woman with butterflies across her back" loading="lazy" width="1085" height="1400"></span>
-        <span class="caption">Butterflies <small>Colour pencil &amp; charcoal</small></span><span class="artnote">I spent months building up the light on her back, one layer of charcoal at a time.</span>
+      <a class="frame reveal" href="images/butterflies.jpg" data-title="Where Her Wings Begin">
+        <span class="picture"><img src="images/butterflies.jpg" alt="Color pencil and charcoal drawing of a woman with butterflies across her back" loading="lazy" width="1085" height="1400"></span>
+        <span class="caption">Where Her Wings Begin <small>Color pencil &amp; charcoal</small></span><span class="artnote">I spent months building up the light on her back, one layer of charcoal at a time.</span>
       </a>
-      <a class="frame reveal" href="images/blue-eye.jpg" data-title="Blue">
-        <span class="picture"><img src="images/blue-eye.jpg" alt="Colour pencil drawing of a face with a blue butterfly on the cheek" loading="lazy" width="1364" height="1400"></span>
-        <span class="caption">Blue <small>Colour pencil</small></span><span class="artnote">I see the same branching patterns in an iris, a butterfly’s wing and the neurons in our brains.</span>
+      <a class="frame reveal" href="images/blue-eye.jpg" data-title="The Color of a Glance">
+        <span class="picture"><img src="images/blue-eye.jpg" alt="Color pencil drawing of a face with a blue butterfly on the cheek" loading="lazy" width="1364" height="1400"></span>
+        <span class="caption">The Color of a Glance <small>Color pencil</small></span><span class="artnote">I see the same branching patterns in an iris, a butterfly’s wing and the neurons in our brains.</span>
       </a>
       <a class="frame reveal" href="images/krishna.jpg" data-title="Krishna">
-        <span class="picture"><img src="images/krishna.jpg" alt="Acrylic painting of Krishna with a flute" loading="lazy" width="1050" height="1400"></span>
-        <span class="caption">Krishna <small>Acrylic on canvas</small></span>
+        <span class="picture"><img src="images/krishna.jpg" alt="Oil painting of Krishna with a flute" loading="lazy" width="1050" height="1400"></span>
+        <span class="caption">Krishna <small>Oil on canvas</small></span>
       </a>
       <a class="frame reveal" href="images/abundance.jpg" data-title="Untitled">
-        <span class="picture"><img src="images/abundance.jpg" alt="Surreal acrylic painting with figures, flames and lotus forms" loading="lazy" width="1050" height="1400"></span>
-        <span class="caption">Untitled <small>Acrylic on canvas</small></span>
+        <span class="picture"><img src="images/abundance.jpg" alt="Surreal oil painting with figures, flames and lotus forms" loading="lazy" width="1050" height="1400"></span>
+        <span class="caption">Untitled <small>Oil on canvas</small></span>
       </a>
       <a class="frame reveal" href="images/twoface.jpg" data-title="Two Faces">
-        <span class="picture"><img src="images/twoface.jpg" alt="Modernist acrylic painting of a face split into red and blue planes" loading="lazy" width="1050" height="1400"></span>
-        <span class="caption">Two Faces <small>Acrylic on canvas</small></span>
+        <span class="picture"><img src="images/twoface.jpg" alt="Modernist oil painting of a face split into red and blue planes" loading="lazy" width="1050" height="1400"></span>
+        <span class="caption">Two Faces <small>Oil on canvas</small></span>
       </a>
       <a class="frame reveal" href="images/eye-study.jpg" data-title="Study">
         <span class="picture"><img src="images/eye-study.jpg" alt="Charcoal study of an eye" loading="lazy" width="614" height="600"></span>
@@ -511,7 +514,7 @@ dialog[open]{display:grid;grid-template-rows:1fr auto;padding:64px 5vw 26px;gap:
       </a>
       <a class="frame reveal" href="images/fire.jpg" data-title="Fire">
         <span class="picture"><img src="images/fire.jpg" alt="Abstract painting in fire tones" loading="lazy" width="1400" height="1050"></span>
-        <span class="caption">Fire <small>Acrylic on canvas</small></span>
+        <span class="caption">Fire <small>Oil on canvas</small></span>
       </a>
       <a class="frame reveal" href="images/truth.jpg" data-title="Truth, Honesty, Love, Respect">
         <span class="picture"><img src="images/truth.jpg" alt="Graphite drawing of an eye inside a patterned triangle" loading="lazy" width="1400" height="1182"></span>
@@ -524,8 +527,8 @@ dialog[open]{display:grid;grid-template-rows:1fr auto;padding:64px 5vw 26px;gap:
   <section class="chapter" id="mentoring" aria-labelledby="mentor-title">
     <p class="kicker">04 &nbsp; / &nbsp; Mentoring</p>
     <div class="reveal">
-      <h2 id="mentor-title">“Mastery is only worth something if you <em>hand it on.</em>”</h2>
-      <p class="body">I’m an NN/g-certified designer and UX mentor at UT Austin. I help organise local design events, too. I love watching a student find their own way through a problem.</p>
+      <h2 id="mentor-title">Mastery is only worth something if you <em>hand it on.</em></h2>
+      <p class="body">I’m an NN/g-certified designer and UX mentor at the University of Texas, Austin. I’ve also been a guest lecturer at UX academies like Ironhack. My favorite part is watching students find their own way through a problem.</p>
     </div>
   </section>
   <section class="chapter" id="about">
@@ -542,8 +545,8 @@ dialog[open]{display:grid;grid-template-rows:1fr auto;padding:64px 5vw 26px;gap:
       <div class="landing" id="travel">
         <div aria-live="polite" aria-atomic="true">
           <p class="kicker" id="dial-count">After hours</p>
-          <h3 id="interest">What’s my <em>spin?</em></h3>
-          <p class="body" id="detail">Eight ways to spend a free afternoon. Spin the wheel or pick an interest.</p>
+          <h3 id="interest">My hobbies<br>have <em>hobbies.</em></h3>
+          <p class="body" id="detail">Spin the wheel or pick an interest.</p>
         </div>
         <button class="textlink" id="again">Surprise me <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/></svg></button>
       </div>
@@ -631,16 +634,16 @@ if(!reduced.matches && 'IntersectionObserver' in window) {
 const hobbies=[
   ['Travel','M2 14 22 2 15 22 11 14 2 14 M11 14 22 2','I’ve visited 28 US states. A running joke became my longest photo series. New place, same jump.'],
   ['Spirituality','M12 19Q3 11 12 2Q21 11 12 19ZM12 20Q2 20 2 9Q7 10 9 14M12 20Q22 20 22 9Q17 10 15 14','Yoga and a little stillness are part of my daily routine.'],
-  ['Pickleball','M5 4Q11 -1 17 6Q20 11 14 16L11 17 6 22 3 19 8 14Q0 9 5 4ZM18 17a3 3 0 1 0 .1 0M9 6h.2M12 9h.2M9 10h.2','I’m always up for a game. I’m still testing how much salsa footwork translates to the court.'],
+  ['Pickleball','M10 14C7 11 6 8 8 6L12 2Q15 -1 20 4Q25 9 22 12L18 16C16 18 13 17 10 14ZM9 13L2 20L4 22L11 15ZM7 15L9 17M1 4a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0','I’m always up for a game. I’m still testing how much salsa footwork translates to the court.'],
   ['Dancing','M9 17V5L21 2V14M9 8 21 5M9 17a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0M21 14a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0','Salsa, bachata or merengue. Give me a beat and I’ll find the dance floor.'],
-  ['DJ','M2 15V12A10 10 0 0 1 22 12V15M2 13H7V21H4Q2 21 2 19ZM22 13H17V21H20Q22 21 22 19Z','What’s the one song that would get you on the dance floor?'],
-  ['Fish Keeping','M2 12Q9 1 17 11L22 6V18L17 13Q9 23 2 12ZM7 11h.2M11 7Q8 12 11 17','Some of the best colour combinations in my sketchbook come from my aquarium.'],
+  ['Music & DJ','M2 15V12A10 10 0 0 1 22 12V15M2 13H7V21H4Q2 21 2 19ZM22 13H17V21H20Q22 21 22 19Z','What’s the one song that would get you on the dance floor?'],
+  ['Fish Keeping','M2 12Q9 1 17 11L22 6V18L17 13Q9 23 2 12ZM7 11h.2M11 7Q8 12 11 17','Some of the best color combinations in my sketchbook come from my aquarium.'],
   ['Volunteering','M12 21 3 12C-3 4 8 0 12 7C16 0 27 4 21 12Z','Which cause in your community could use an extra pair of hands?'],
   ['Couchsurfing','M5 12V7Q5 4 9 4H15Q19 4 19 7V12M6 15H18V12A2.5 2.5 0 0 1 23 12V19H1V12A2.5 2.5 0 0 1 6 12ZM4 19V21M20 19V21','If I had one day in your city, where would you take me?']
 ];
 const dial=$('#dial'), step=360/hobbies.length;
 dial.innerHTML=hobbies.map(([name,icon],i)=>{
-  const lines=name.split(' ');
+  const lines=name==='Music & DJ'?['Music','& DJ']:name.split(' ');
   const label=lines.map((line,n)=>'<text y="'+(lines.length===1?27:18+n*22)+'" text-anchor="middle">'+line+'</text>').join('');
   return '<g class="slice" role="button" tabindex="0" aria-pressed="false" aria-label="'+name+'" style="--wedge:'+['#57399a','#36265f','#514390','#352859'][i%4]+'">'+
     '<path d="M0 0L-108 -260A281.43 281.43 0 0 1 108 -260Z"/>'+
@@ -862,7 +865,6 @@ function drawSurface(time){
 const holdTime=6000, morphTime=8000;
 let index=0, elapsed=0, clock=0, transition=null, lastTick=0, animationFrame=0;
 function labelScene(){
-  $('#count').textContent='0'+(index+1);
   $('#scene-name').textContent=forms[index];
 }
 function startMorph(delta, duration){
