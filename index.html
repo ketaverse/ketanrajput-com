@@ -65,19 +65,27 @@ h1{font:500 clamp(110px,min(12vw,20.5svh),216px)/.86 var(--display);letter-spaci
 h1 span{display:block;animation:arrive 1s var(--ease) backwards}
 h1 em{display:block;color:var(--violet);font:italic 300 1.065em/.94 var(--book);letter-spacing:-.047em;padding-top:.105em;animation:arrive 1.12s .08s var(--ease) backwards}
 .intro p{font:500 clamp(19px,1.62vw,27px)/1.48 var(--display);letter-spacing:-.012em;color:#dedbe9;animation:arrive .85s .28s var(--ease) backwards}
-.intro p span{color:#aaa6bd}
+.taglines{display:grid;max-width:36vw;color:var(--violet);text-wrap:balance}
+.taglines span{grid-area:1/1;opacity:0;animation:tagline 13.5s -.5s ease-in-out infinite}
+.taglines span:first-child{opacity:1}
+.taglines span:nth-child(2){animation-delay:4s}
+.taglines span:nth-child(3){animation-delay:8.5s}
+@keyframes tagline{
+  0%{opacity:0;transform:translateY(.35em)}
+  3.7%,33.33%{opacity:1;transform:none}
+  37.04%,100%{opacity:0;transform:translateY(-.35em)}
+}
+:is(.paused,.away) .taglines span{animation-play-state:paused}
 @keyframes arrive{from{opacity:0;transform:translateY(30px);filter:blur(7px)}}
 .universe{width:min(60vw,96svh,1080px);aspect-ratio:1;position:absolute;left:min(71%,50% + 350px);top:49%;transform:translate(-50%,-50%);z-index:-1;animation:appear 1.5s var(--ease)}
 @keyframes appear{from{opacity:0;scale:.96}}
 #form{position:absolute;inset:0;width:100%;height:100%;transition:transform 1.4s var(--ease);will-change:transform}
 #sculpture{height:100%;animation:float 21s ease-in-out infinite alternate}
-#sculpture canvas,#threads{position:absolute;inset:0;width:100%;height:100%}
-#threads path{animation:flow 14s linear infinite}
-@keyframes flow{to{stroke-dashoffset:-1000}}
+#sculpture canvas{position:absolute;inset:0;width:100%;height:100%}
 @keyframes float{0%{transform:rotate(-6deg) scale(.98)}50%{transform:rotate(6deg) scale(1.035)}100%{transform:rotate(15deg) scale(.98)}}
 .orbits{position:absolute;width:120%;max-width:none;left:-10%;top:-10%;height:120%;animation:precess 40s ease-in-out infinite alternate}
 @keyframes precess{to{transform:rotate(-14deg) scale(.96)}}
-.paused :is(#sculpture,.orbits,#threads path),.away :is(#sculpture,.orbits,#threads path){animation-play-state:paused}
+.paused :is(#sculpture,.orbits),.away :is(#sculpture,.orbits){animation-play-state:paused}
 .hero-bottom{position:absolute;bottom:clamp(26px,5.6vh,75px);left:var(--pad);right:var(--pad);display:flex;align-items:center;justify-content:space-between}
 .explore,.controls,.note{display:flex;align-items:center}
 .explore{gap:15px;font:500 15px var(--display)}
@@ -111,7 +119,7 @@ h3{font:500 clamp(30px,3vw,50px)/1.1 var(--display);letter-spacing:-.033em}
 .hills:after{opacity:.16}
 .hills .icon{inset:6% 6% auto auto;width:28px;height:28px;color:white}
 .practices article+article{border-top:1px solid var(--rule);margin-top:36px;padding-top:36px}
-.practices p,.stories p{margin:18px 0 22px}
+.practices p{margin:18px 0 22px}
 #photography{background:#100e18}
 .frames{display:grid;grid-template-columns:1fr 1fr;gap:3vw;margin:6vw 0 42px}
 .frame{display:block;text-align:left;width:100%}
@@ -144,9 +152,6 @@ h3{font:500 clamp(30px,3vw,50px)/1.1 var(--display);letter-spacing:-.033em}
 .gallery .frame img{transition:scale .7s var(--ease)}
 .artnote{display:block;color:var(--muted);max-width:47ch;margin-top:13px;font-size:16px;line-height:1.55}
 #about{background:radial-gradient(ellipse at 10% 100%,#251b3c,transparent 65%),var(--ink)}
-.stories{margin-top:65px;display:grid;grid-template-columns:repeat(3,1fr);gap:5%}
-.stories article{border-top:1px solid var(--rule);padding-top:30px}
-.stories h3{font-size:clamp(28px,2.5vw,44px)}
 #mentoring{padding-block:clamp(85px,10vw,174px);text-align:center;background:#171226}
 #mentoring .kicker{justify-content:center}
 #mentoring .kicker:after{content:"";width:36px;height:1px;background:currentColor}
@@ -161,6 +166,34 @@ h3{font:500 clamp(30px,3vw,50px)/1.1 var(--display);letter-spacing:-.033em}
 footer{border-top:1px solid var(--rule);padding-top:26px;margin-top:clamp(60px,9vw,150px);display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;font:500 15px var(--display)}
 footer a{display:flex;align-items:center;gap:6px}
 footer a:hover{text-decoration:underline}
+/* Photography and pull quotes */
+.thought{margin:clamp(40px,5vw,84px) auto 0;padding:clamp(24px,3vw,50px) 4%;border-block:1px solid var(--rule);font:300 clamp(23px,2.3vw,40px)/1.24 var(--book);text-align:center;text-wrap:balance}
+.thought cite{display:block;font:500 13px var(--display);margin-top:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.thought em,.rail-head em{color:var(--violet)}
+.light .thought em{color:#624296}
+#photography h2{font-size:clamp(48px,7.7vw,140px)}
+.collection{margin:60px 0 36px}
+.rail-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px;flex-wrap:wrap}
+.rail-head em{font:italic 300 1.08em var(--book)}
+#position{font:500 14px var(--display);color:var(--muted);font-variant-numeric:tabular-nums;margin-right:10px}
+.rail{display:flex;position:relative;gap:clamp(12px,1.6vw,28px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.rail::-webkit-scrollbar{display:none}
+.rail .frame{flex:none;width:auto;scroll-snap-align:center;outline-offset:-4px;transition:opacity .45s,scale .45s}
+.rail .picture{height:clamp(240px,32vw,525px)}
+.rail img{height:100%;width:auto;max-width:76vw;object-fit:cover}
+.rail .frame:first-child{margin-left:max(0px,calc(50% - clamp(180px,24vw,394px)))}
+.rail .frame:last-child{margin-right:max(0px,calc(50% - clamp(120px,16vw,262.5px)))}
+.rail .frame[data-side]{opacity:.55;scale:.94}
+.rail .frame:is(:focus-visible,:hover){opacity:1}
+@media(max-width:680px){
+  .rail .picture{height:68vw}
+  .rail .frame:first-child{margin-left:6vw}
+  .rail .frame:last-child{margin-right:10vw}
+  .rail-head h3{font-size:26px}
+  .rail-head .controls{margin-left:auto}
+  #photography h2{font-size:15vw}
+  .universe{top:68%;width:min(110vw,51svh)}
+}
 /* Full-frame viewer */
 dialog{border:0;padding:0;background:#0a0911fa;color:white;width:100%;height:100%;max-width:none;max-height:none}
 dialog::backdrop{background:var(--ink)}
@@ -181,7 +214,6 @@ dialog[open]{display:grid;grid-template-rows:1fr auto;padding:64px 5vw 26px;gap:
   .intro{margin-left:0}
   .practices,.split{gap:5%}
   .intro p{font-size:17px}
-  .stories{gap:3%}
   .practices{grid-template-columns:1fr 1.15fr}
   .hills{aspect-ratio:4/5}
   .body{font-size:16px}
@@ -203,8 +235,6 @@ dialog[open]{display:grid;grid-template-rows:1fr auto;padding:64px 5vw 26px;gap:
   .universe{width:62vw;left:72%}
   .intro p{font-size:16px}
   .split{grid-template-columns:1fr;gap:24px}
-  .stories{grid-template-columns:1fr;gap:26px;margin-top:42px}
-  .stories .body{max-width:58ch;margin:12px 0 0}
   .practices{grid-template-columns:1fr;gap:28px}
   .practices .body{max-width:60ch}
   .hills{aspect-ratio:1.7}
@@ -224,6 +254,7 @@ dialog[open]{display:grid;grid-template-rows:1fr auto;padding:64px 5vw 26px;gap:
 @media(max-width:680px),(max-aspect-ratio:4/5) and (max-width:1024px){
   .hero{min-height:730px;max-height:1150px;align-items:flex-start;padding-top:max(100px,12svh);background:radial-gradient(ellipse 80% 42% at 55% 67%,#251740,transparent),var(--ink)}
   .intro{margin:0 auto;text-align:center}
+  .taglines{max-width:88vw}
   h1{font-size:clamp(72px,min(22.5vw,11svh),125px);margin:0 0 .19em}
   h1 em{padding-top:.07em}
   .intro p{font-size:clamp(16px,3.65vw,21px);line-height:1.4}
@@ -255,9 +286,44 @@ dialog[open]{display:grid;grid-template-rows:1fr auto;padding:64px 5vw 26px;gap:
   #menu{width:36px}
   #scene-name{display:none}
 }
+/* Personal chapters */
+.dictionary p{color:var(--muted);margin-top:12px}
+.dictionary i{color:var(--violet);margin-left:12px;font:italic 400 22px var(--book)}
+.dictionary p:last-child{color:white;font:300 clamp(21px,1.8vw,30px)/1.25 var(--book)}
+.pastimes{display:grid;grid-template-columns:1.15fr 1fr;gap:7%;margin-top:52px}
+.artist-note{margin-bottom:26px;max-width:55ch;font:300 clamp(22px,2vw,32px)/1.35 var(--book);text-wrap:pretty}
+.pastimes{align-items:center;margin-top:clamp(65px,7vw,112px)}
+.wheel{position:relative;width:min(100%,610px);justify-self:center;isolation:isolate;border-radius:50%;background:#241832;box-shadow:0 0 80px #9c60ff24,inset 0 0 0 1px #cdbaf780}
+.wheel:before{content:"";position:absolute;inset:1.3%;border:2px dotted #cdacff96;border-radius:50%;pointer-events:none}
+.wheel:after{content:"";position:absolute;top:-2%;left:46.5%;width:7%;height:10%;background:#ffdf91;clip-path:polygon(50% 100%,4% 22%,22% 0,78% 0,96% 22%)}
+#dial{width:100%;aspect-ratio:1}
+.slice{cursor:pointer;outline:none;touch-action:manipulation}
+.slice path{fill:var(--wedge);stroke:#231639;stroke-width:2;transition:fill .28s}
+.slice text{font:500 21px var(--display);letter-spacing:-.6px;fill:#fff;user-select:none}
+.slice .symbol{fill:none;stroke:#e1d5ff;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+.slice:hover>path{fill:#8053bf}
+.slice[aria-pressed=true]>path{fill:#e3d1ff}
+.slice[aria-pressed=true] text{fill:#26163b}
+.slice[aria-pressed=true] .symbol{stroke:#38175e}
+.slice:focus-visible>path{stroke:#ffdf91;stroke-width:6}
+#spin{position:absolute;inset:39%;background:#f7f0ff;color:#251339;border-radius:50%;box-shadow:0 0 0 5px #241036,0 0 0 6px #c3a8fc;letter-spacing:-.05em;font:700 clamp(21px,2.6vw,38px) var(--display);transition:scale .25s}
+#spin:hover{scale:1.04}
+#spin:active{scale:.96}
+.landing .kicker{margin-bottom:20px}
+.landing h3{font-size:clamp(42px,5.4vw,95px);letter-spacing:-.05em}
+.landing em{font:italic 300 1.05em var(--book);color:var(--violet)}
+#detail{max-width:38ch;margin:18px 0 26px}
+#again{color:var(--violet)}
+@media(max-width:840px){
+  .pastimes{grid-template-columns:1fr;gap:20px}
+  .wheel{max-width:490px}
+  .landing{text-align:center;min-height:245px;padding-top:16px}
+  .landing .kicker{justify-content:center;margin-bottom:12px}
+  #detail{margin:14px auto 20px}
+}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-  #motion,#threads{display:none}
+  #motion{display:none}
 }
 </style>
 </head>
@@ -302,20 +368,25 @@ dialog[open]{display:grid;grid-template-rows:1fr auto;padding:64px 5vw 26px;gap:
       <div id="form">
         <div id="sculpture">
           <canvas width="1300" height="1300"></canvas>
-          <svg id="threads" viewBox="-500 -500 1000 1000" fill="none" stroke="white" aria-hidden="true"></svg>
         </div>
       </div>
     </div>
     <div class="intro">
       <h1 id="name"><span>Ketan</span> <em>Rajput</em></h1>
-      <p>Designer, photographer, artist &amp; mentor.<br><span>Welcome to my universe.</span></p>
+      <p>Design &amp; product strategist.<br>Artist. Photographer.
+        <span class="taglines">
+          <span>Jack of all trades. Master of quite a few.</span>
+          <span>One human. An entire universe.</span>
+          <span>Professionally curious. Creatively restless.</span>
+        </span>
+      </p>
     </div>
     <div class="hero-bottom">
       <a class="explore" href="#design"><span class="round"><svg class="icon" aria-hidden="true" style="transform:rotate(90deg)"><use href="#arrow"/></svg></span>Scroll to explore</a>
       <div class="controls" role="group" aria-label="Interactive artwork" hidden>
         <button id="motion" aria-label="Pause motion"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="2.7"/></svg></button>
         <span class="note" aria-hidden="true"><b id="count">01</b><i></i>03</span>
-        <span id="scene-name" aria-live="polite">Orbit</span>
+        <span id="scene-name">Orbit</span>
         <button class="round" aria-label="Previous animation" id="previous"><svg class="icon" style="transform:rotate(180deg)" aria-hidden="true"><use href="#arrow"/></svg></button>
         <button class="round" aria-label="Next animation" id="next"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
       </div>
@@ -325,8 +396,9 @@ dialog[open]{display:grid;grid-template-rows:1fr auto;padding:64px 5vw 26px;gap:
     <p class="kicker">01 &nbsp; / &nbsp; Product design &amp; strategy</p>
     <div class="split reveal">
       <h2>Designing<br>for <em>clarity.</em></h2>
-      <p class="lead">For the past decade, I’ve designed products in healthcare, mental health and wellness. When someone is worried about their health, how do we make their next step clear?</p>
+      <p class="lead">For a decade, I’ve designed products and led teams across insurance, healthcare, wellness, food and dairy, and telecom. I help people make sense of their options and decide what to do next.</p>
     </div>
+    <blockquote class="thought reveal">“Design is not just what it looks like and feels like. <em>Design is how it works.</em>”<cite>Steve Jobs</cite></blockquote>
     <div class="practices">
       <a class="hills reveal" href="https://www.alignrock.com" aria-label="Visit Align Rock">
         <svg viewBox="0 0 600 540" preserveAspectRatio="none" aria-hidden="true">
@@ -343,13 +415,13 @@ dialog[open]{display:grid;grid-template-rows:1fr auto;padding:64px 5vw 26px;gap:
       </a>
       <div class="reveal">
         <article>
-          <h3>Founding Align Rock</h3>
-          <p class="body">I started Align Rock to help businesses decide what to build, how it should feel and what to test first. I use AI to work through research and prototype ideas while the questions are still fresh.</p>
-          <a href="https://www.alignrock.com" class="textlink">Visit the studio <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+          <h3>Building Align Rock</h3>
+          <p class="body">Align Rock is a customer experience consultancy. I founded it in 2024 to help businesses grow by finding and fixing the problems that drive customers away.</p>
+          <a href="https://www.alignrock.com" class="textlink">Explore Align Rock <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
         </article>
         <article>
-          <h3>Healthcare at Cigna</h3>
-          <p class="body">I work on that question at Cigna. Most recently, I’ve been designing how patients interact with AI-assisted triage as they decide where to seek care.</p>
+          <h3>Virtual care at Cigna</h3>
+          <p class="body">At Cigna, I’m responsible for making virtual care easier to access for over 60 million people in the US. When you’re sick, you want to know who can help and how soon.</p>
           <a class="textlink" href="mailto:hello@alignrock.com?subject=Product%20design">Talk design <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
         </article>
       </div>
@@ -358,9 +430,14 @@ dialog[open]{display:grid;grid-template-rows:1fr auto;padding:64px 5vw 26px;gap:
   <section class="chapter" id="photography">
     <p class="kicker">02 &nbsp; / &nbsp; Photography</p>
     <div class="split reveal">
-      <h2>A borrowed<br><em>camera.</em></h2>
-      <p class="lead">That’s where it started in 2007. A camera gave me a reason to stop for the things I used to walk past. These are two of the moments I’ve shared freely on Unsplash.</p>
+      <div class="dictionary">
+        <h2><em>Kerception.</em></h2>
+        <p>/kuhr-<strong>SEP</strong>-shuhn/ <i>noun</i></p>
+        <p>Seeing the world through Ketan’s eyes.</p>
+      </div>
+      <p class="lead">I borrowed a camera in 2007 to capture the big moments. I kept getting distracted by the edges of the frame. That’s where I found my favourite shots.</p>
     </div>
+    <blockquote class="thought reveal">“Photography is an art of observation. It has little to do with the things you see and everything to do with <em>the way you see them.</em>”<cite>Elliott Erwitt</cite></blockquote>
     <div class="frames">
       <figure class="reveal">
         <a class="frame" href="images/unsplash-dance.jpg" data-title="On stage"><span class="picture"><img src="images/unsplash-dance.jpg" alt="Four dancers moving across a dark stage in black and white" loading="lazy" width="2000" height="1333"></span></a>
@@ -371,25 +448,50 @@ dialog[open]{display:grid;grid-template-rows:1fr auto;padding:64px 5vw 26px;gap:
         <figcaption><div class="caption">Holi <small>8M+ views · 35K+ downloads</small></div><a href="https://unsplash.com/photos/woman-carrying-child-on-color-run-oStsWdLWFzA">View on Unsplash <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a></figcaption>
       </figure>
     </div>
+    <div class="collection reveal" role="region" aria-roledescription="carousel" aria-label="Selected Flickr photographs">
+      <div class="rail-head">
+        <h3>From my <em>photostream.</em></h3>
+        <div class="controls">
+          <span id="position" aria-live="polite">01 / 12</span>
+          <button class="round" id="earlier" aria-label="Previous photograph"><svg class="icon" style="transform:rotate(180deg)" aria-hidden="true"><use href="#arrow"/></svg></button>
+          <button class="round" id="later" aria-label="Next photograph"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+        </div>
+      </div>
+      <div class="rail" tabindex="0" aria-label="Swipe or use the arrow keys to browse">
+        <a class="frame" href="images/flickr-32702193114.jpg" data-title="Holi in the air"><span class="picture"><img src="images/flickr-32702193114.jpg" width="1024" height="683" alt="Hands raised beneath a cloud of coloured powder" loading="lazy"></span></a>
+        <a class="frame" href="images/flickr-21664448384.jpg" data-title="Balance"><span class="picture"><img src="images/flickr-21664448384.jpg" width="1024" height="683" alt="A dancer balancing on one leg under a spotlight" loading="lazy"></span></a>
+        <a class="frame" href="images/flickr-25188046730.jpg" data-title="Breaking waves"><span class="picture"><img src="images/flickr-25188046730.jpg" width="1024" height="683" alt="White surf washing over dark rocks" loading="lazy"></span></a>
+        <a class="frame" href="images/flickr-25911362263.jpg" data-title="In step"><span class="picture"><img src="images/flickr-25911362263.jpg" width="762" height="1024" alt="Two dancers in gold and pink costumes under violet stage lights" loading="lazy"></span></a>
+        <a class="frame" href="images/flickr-43261048212.jpg" data-title="Under cover"><span class="picture"><img src="images/flickr-43261048212.jpg" width="1024" height="683" alt="A striped butterfly among green leaves" loading="lazy"></span></a>
+        <a class="frame" href="images/flickr-25223122566.jpg" data-title="Water polo"><span class="picture"><img src="images/flickr-25223122566.jpg" width="1024" height="683" alt="Players reaching for the ball in a turquoise pool" loading="lazy"></span></a>
+        <a class="frame" href="images/flickr-26178297620.jpg" data-title="Front row"><span class="picture"><img src="images/flickr-26178297620.jpg" width="1024" height="683" alt="A performer reaching toward the crowd in black and white" loading="lazy"></span></a>
+        <a class="frame" href="images/flickr-42406465135.jpg" data-title="Scarlet"><span class="picture"><img src="images/flickr-42406465135.jpg" width="1024" height="683" alt="Close-up of a red macaw against green leaves" loading="lazy"></span></a>
+        <a class="frame" href="images/flickr-21384656611.jpg" data-title="Market colours"><span class="picture"><img src="images/flickr-21384656611.jpg" width="768" height="1024" alt="Rows of yellow, green and red peppers" loading="lazy"></span></a>
+        <a class="frame" href="images/flickr-21379128151.jpg" data-title="The long way home"><span class="picture"><img src="images/flickr-21379128151.jpg" width="1024" height="1024" alt="A winding road through the hills" loading="lazy"></span></a>
+        <a class="frame" href="images/flickr-35276797684.jpg" data-title="Last light"><span class="picture"><img src="images/flickr-35276797684.jpg" width="1024" height="227" alt="A panoramic stretch of coastline at dusk" loading="lazy"></span></a>
+        <a class="frame" href="images/flickr-28723994204.jpg" data-title="At sunset"><span class="picture"><img src="images/flickr-28723994204.jpg" width="1024" height="1024" alt="Grasses silhouetted against the setting sun" loading="lazy"></span></a>
+      </div>
+    </div>
     <div class="links">
-      <a href="https://www.flickr.com/photos/ketan_rajput/" class="textlink">More on Flickr <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+      <a href="https://www.flickr.com/photos/ketan_rajput/with/21834243591/" class="textlink">More on Flickr <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
       <a href="mailto:hello@alignrock.com?subject=Photography%20session" class="textlink">Book a shoot <svg aria-hidden="true" class="icon"><use href="#out"/></svg></a>
     </div>
   </section>
   <section class="chapter light" id="artwork">
     <p class="kicker">03 &nbsp; / &nbsp; Drawing &amp; painting</p>
     <div class="split reveal">
-      <h2>Made<br><em>by hand.</em></h2>
-      <p class="lead">The camera gives me a fraction of a second. A drawing can take months. Over twenty years I’ve moved between charcoal, graphite, coloured pencil and acrylic.</p>
+      <h2>The Psyche<br><em>Artist.</em></h2>
+      <p class="lead">Art is one of our oldest forms of expression. To me, it’s a universal language. A handprint on a cave wall still says, “I was here.”</p>
     </div>
+    <blockquote class="thought reveal" cite="https://www.goodreads.com/quotes/7942175-art-enables-us-to-find-ourselves-and-lose-ourselves-at">“Art enables us to <em>find ourselves</em> and <em>lose ourselves</em> at the same time.”<cite>Thomas Merton</cite></blockquote>
     <div class="gallery">
       <a class="frame reveal" href="images/butterflies.jpg" data-title="Butterflies">
         <span class="picture"><img src="images/butterflies.jpg" alt="Colour pencil and charcoal drawing of a woman with butterflies across her back" loading="lazy" width="1085" height="1400"></span>
-        <span class="caption">Butterflies <small>Colour pencil &amp; charcoal</small></span><span class="artnote">Months of layering pencil and charcoal went into getting the light on her back and the colour in the wings.</span>
+        <span class="caption">Butterflies <small>Colour pencil &amp; charcoal</small></span><span class="artnote">I spent months building up the light on her back, one layer of charcoal at a time.</span>
       </a>
       <a class="frame reveal" href="images/blue-eye.jpg" data-title="Blue">
         <span class="picture"><img src="images/blue-eye.jpg" alt="Colour pencil drawing of a face with a blue butterfly on the cheek" loading="lazy" width="1364" height="1400"></span>
-        <span class="caption">Blue <small>Colour pencil</small></span><span class="artnote">A blue iris, a butterfly wing and the small space between them.</span>
+        <span class="caption">Blue <small>Colour pencil</small></span><span class="artnote">I see the same branching patterns in an iris, a butterfly’s wing and the neurons in our brains.</span>
       </a>
       <a class="frame reveal" href="images/krishna.jpg" data-title="Krishna">
         <span class="picture"><img src="images/krishna.jpg" alt="Acrylic painting of Krishna with a flute" loading="lazy" width="1050" height="1400"></span>
@@ -416,34 +518,35 @@ dialog[open]{display:grid;grid-template-rows:1fr auto;padding:64px 5vw 26px;gap:
         <span class="caption">Truth, Honesty, Love, Respect <small>Graphite</small></span>
       </a>
     </div>
+    <p class="artist-note reveal">How do you draw a state of mind? For a racing thought, I sketch a horse in full stride. For stillness, I watch the fish in my aquarium turn as one.</p>
     <a class="textlink" href="mailto:hello@alignrock.com?subject=Custom%20artwork%20commission">Commission a piece <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
   </section>
   <section class="chapter" id="mentoring" aria-labelledby="mentor-title">
     <p class="kicker">04 &nbsp; / &nbsp; Mentoring</p>
     <div class="reveal">
       <h2 id="mentor-title">“Mastery is only worth something if you <em>hand it on.</em>”</h2>
-      <p class="body">I mentor UX students at UT Austin and help organise events in the local design community. I’m NN/g certified. The thing I didn’t expect to enjoy so much was watching a student find their own way through a problem.</p>
+      <p class="body">I’m an NN/g-certified designer and UX mentor at UT Austin. I help organise local design events, too. I love watching a student find their own way through a problem.</p>
     </div>
   </section>
   <section class="chapter" id="about">
     <p class="kicker">05 &nbsp; / &nbsp; Life outside work</p>
     <div class="split reveal">
       <h2>Call me <em>K10.</em></h2>
-      <p class="lead">I grew up in India. Family, yoga and a little stillness every day keep me grounded. The rest of my time is rarely still.</p>
+      <p class="lead">I grew up in India and now live in sunny Fort Lauderdale, Florida. Family and yoga keep me grounded. Curiosity keeps my calendar full.</p>
     </div>
-    <div class="stories">
-      <article class="reveal" id="travel">
-        <h3>The same jump</h3>
-        <p class="body">I’ve visited 28 US states. Wherever I go, I try to get a photo of myself doing the same jump. It started as a joke and became my most consistent photo series.</p>
-      </article>
-      <article class="reveal">
-        <h3>Off the sidelines</h3>
-        <p class="body">Sometimes I’m the one moving instead of the one behind the camera. I dance salsa, bachata and merengue, and I’m always up for a game of pickleball.</p>
-      </article>
-      <article class="reveal" id="also">
-        <h3>Back home</h3>
-        <p class="body">I keep fish, look after my garden and take on DIY projects. I’m also fascinated by ancient civilisations.</p>
-      </article>
+    <div class="pastimes reveal" id="also">
+      <div class="wheel">
+        <svg id="dial" viewBox="-300 -300 600 600" role="group" aria-label="Choose an interest"></svg>
+        <button id="spin" aria-label="Spin the wheel">Spin</button>
+      </div>
+      <div class="landing" id="travel">
+        <div aria-live="polite" aria-atomic="true">
+          <p class="kicker" id="dial-count">After hours</p>
+          <h3 id="interest">What’s my <em>spin?</em></h3>
+          <p class="body" id="detail">Eight ways to spend a free afternoon. Spin the wheel or pick an interest.</p>
+        </div>
+        <button class="textlink" id="again">Surprise me <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/></svg></button>
+      </div>
     </div>
   </section>
   <section class="chapter light" id="contact">
@@ -524,6 +627,93 @@ if(!reduced.matches && 'IntersectionObserver' in window) {
   all('.reveal').forEach(el=>observer.observe(el));
 }
 
+// Each record supplies a label, its line icon and the story revealed by the wheel.
+const hobbies=[
+  ['Travel','M2 14 22 2 15 22 11 14 2 14 M11 14 22 2','I’ve visited 28 US states. A running joke became my longest photo series. New place, same jump.'],
+  ['Spirituality','M12 19Q3 11 12 2Q21 11 12 19ZM12 20Q2 20 2 9Q7 10 9 14M12 20Q22 20 22 9Q17 10 15 14','Yoga and a little stillness are part of my daily routine.'],
+  ['Pickleball','M5 4Q11 -1 17 6Q20 11 14 16L11 17 6 22 3 19 8 14Q0 9 5 4ZM18 17a3 3 0 1 0 .1 0M9 6h.2M12 9h.2M9 10h.2','I’m always up for a game. I’m still testing how much salsa footwork translates to the court.'],
+  ['Dancing','M9 17V5L21 2V14M9 8 21 5M9 17a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0M21 14a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0','Salsa, bachata or merengue. Give me a beat and I’ll find the dance floor.'],
+  ['DJ','M2 15V12A10 10 0 0 1 22 12V15M2 13H7V21H4Q2 21 2 19ZM22 13H17V21H20Q22 21 22 19Z','What’s the one song that would get you on the dance floor?'],
+  ['Fish Keeping','M2 12Q9 1 17 11L22 6V18L17 13Q9 23 2 12ZM7 11h.2M11 7Q8 12 11 17','Some of the best colour combinations in my sketchbook come from my aquarium.'],
+  ['Volunteering','M12 21 3 12C-3 4 8 0 12 7C16 0 27 4 21 12Z','Which cause in your community could use an extra pair of hands?'],
+  ['Couchsurfing','M5 12V7Q5 4 9 4H15Q19 4 19 7V12M6 15H18V12A2.5 2.5 0 0 1 23 12V19H1V12A2.5 2.5 0 0 1 6 12ZM4 19V21M20 19V21','If I had one day in your city, where would you take me?']
+];
+const dial=$('#dial'), step=360/hobbies.length;
+dial.innerHTML=hobbies.map(([name,icon],i)=>{
+  const lines=name.split(' ');
+  const label=lines.map((line,n)=>'<text y="'+(lines.length===1?27:18+n*22)+'" text-anchor="middle">'+line+'</text>').join('');
+  return '<g class="slice" role="button" tabindex="0" aria-pressed="false" aria-label="'+name+'" style="--wedge:'+['#57399a','#36265f','#514390','#352859'][i%4]+'">'+
+    '<path d="M0 0L-108 -260A281.43 281.43 0 0 1 108 -260Z"/>'+
+    '<g class="badge"><path class="symbol" transform="translate(-19 -37) scale(1.6)" d="'+icon+'"/>'+label+'</g></g>';
+}).join('');
+const slices=all('.slice'), badges=all('.badge');
+let wheelAngle=0, wheelFrame=0;
+function turn(angle){
+  wheelAngle=angle;
+  slices.forEach((slice,i)=>{
+    const a=angle+step*i;
+    slice.setAttribute('transform','rotate('+a+')');
+    badges[i].setAttribute('transform','translate(0 -198) rotate('+(-a)+')');
+  });
+}
+function choose(i,random=false){
+  cancelAnimationFrame(wheelFrame);
+  const from=wheelAngle, start=performance.now();
+  const delta=(((-step*i-from)%360)+360)%360;
+  const distance=random?1080+delta:(delta>180?delta-360:delta);
+  const duration=random?3600:570;
+  slices.forEach(el=>el.setAttribute('aria-pressed','false'));
+  function tick(now){
+    const t=reduced.matches?1:Math.min(1,Math.max(0,(now-start)/duration));
+    turn(from+distance*(1-(1-t)**3));
+    if(t<1){wheelFrame=requestAnimationFrame(tick);return}
+    turn(-step*i);
+    slices[i].setAttribute('aria-pressed','true');
+    $('#dial-count').textContent='After hours / 0'+(i+1);
+    $('#interest').textContent=hobbies[i][0];
+    $('#detail').textContent=hobbies[i][2];
+    $('#again').textContent='Spin again ↻';
+    if(!reduced.matches) $('.landing').animate([{opacity:.4,transform:'translateY(9px)'},{opacity:1,transform:'none'}],{duration:350});
+  }
+  tick(start);
+}
+turn(0);
+slices.forEach((slice,i)=>{
+  slice.onclick=()=>choose(i);
+  slice.onkeydown=e=>{
+    if(e.key==='Enter'||e.key===' '){e.preventDefault();choose(i)}
+  };
+});
+$('#spin').onclick=$('#again').onclick=()=>choose(Math.floor(Math.random()*hobbies.length),true);
+
+// Native horizontal scrolling keeps touch, trackpad and keyboard navigation in sync.
+const rail=$('.rail'), photos=all('.rail .frame');
+let selected=0;
+function centre(photo){
+  return photo.offsetLeft + photo.offsetWidth/2 - rail.clientWidth/2;
+}
+function updateRail(){
+  selected=photos.reduce((best,p,i)=>Math.abs(centre(p)-rail.scrollLeft)<Math.abs(centre(photos[best])-rail.scrollLeft)?i:best,0);
+  photos.forEach((p,i)=>p.toggleAttribute('data-side',i!==selected));
+  const count=String(selected+1).padStart(2,'0')+' / '+photos.length;
+  if($('#position').textContent!==count) $('#position').textContent=count;
+}
+function browse(delta){
+  const target=(selected+delta+photos.length)%photos.length;
+  if(rail.contains(document.activeElement)) photos[target].focus({preventScroll:true});
+  rail.scrollTo({left:centre(photos[target]),behavior:reduced.matches||Math.abs(target-selected)>1?'instant':'smooth'});
+}
+$('#earlier').onclick=()=>browse(-1);
+$('#later').onclick=()=>browse(1);
+rail.onkeydown=e=>{
+  if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft') return;
+  e.preventDefault();
+  browse(e.key==='ArrowRight'?1:-1);
+};
+rail.onscroll=updateRail;
+addEventListener('resize',updateRail);
+updateRail();
+
 // The image links remain usable on their own when the viewer is unavailable.
 const frames = all('.frame'), viewer = $('dialog'), full = $('#full img');
 let current = 0;
@@ -591,96 +781,134 @@ addEventListener('resize',()=>{
   updateNav();
   if(innerWidth>840) toggleNav(false);
 });
-// Each stroke follows a different contour around a twisted loop.
-// Varying the twist, camera angle and radius gives three distinct silhouettes.
-function render(canvas,scene){
-  const ctx=canvas.getContext('2d');
-  const size=canvas.width;
-  ctx.translate(size/2,size/2);
-  ctx.scale(size/1000,size/1000);
-  const angle=[-.63,-.4,.3][scene];
-  ctx.rotate(angle);
-  const threads=$('#threads');
-  threads.replaceChildren();
-  threads.style.transform='rotate('+angle+'rad)';
-  ctx.globalCompositeOperation='lighter';
-  const palette=[
-    ['#5026f2','#9255ff','#f5c3ff','#7965fe','#b29aff'],
-    ['#305cbe','#2a99f6','#affff6','#796aff','#6884ff'],
-    ['#bd335d','#ff8060','#ffe3aa','#da629d','#985afa']
-  ][scene];
-  const grad=ctx.createLinearGradient(-300,250,200,-320);
-  palette.forEach((color,i)=>grad.addColorStop(i/4,color));
-  ctx.strokeStyle=grad;
-  ctx.fillStyle=grad;
-  const points=[];
-  for(let j=0;j<=720;j++){
-    const a=tau*j/720;
-    points.push([cos(a),sin(a),cos(2*a),sin(2*a),cos(3*a),sin(3*a)]);
+// Corresponding points on each surface share the same index. Blending their
+// coordinates keeps each filament intact as the shape and its palette change.
+const forms=['Orbit','Bloom','Flux'];
+const angles=[-.63,-.4,.3];
+const palettes=[
+  [0x5026f2,0x9255ff,0xf5c3ff,0x7965fe,0xb29aff],
+  [0x305cbe,0x2a99f6,0xaffff6,0x796aff,0x6884ff],
+  [0xbd335d,0xff8060,0xffe3aa,0xda629d,0x985afa]
+];
+const canvas=$('#sculpture canvas'), ink=canvas.getContext('2d');
+const strands=160, steps=144, lengthXY=strands*steps*2;
+const surfaces=forms.map(()=>new Float32Array(lengthXY));
+const dust=new Float32Array(lengthXY/2*3);
+for(let i=0;i<strands;i++){
+  const b=tau*i/strands, C=cos(b), S=sin(b);
+  for(let j=0;j<steps;j++){
+    const a=tau*j/steps, c=cos(a), s=sin(a), c2=cos(2*a), s2=sin(2*a), c3=cos(3*a), s3=sin(3*a);
+    const k=i*steps+j, n=2*k;
+    const orbit=262+27*c3+112*C+34*(s2*C+c2*S), z=113*s2+106*S+36*c3;
+    surfaces[0][n]=orbit*c+.13*z;
+    surfaces[0][n+1]=orbit*s*.71-z*.704;
+    const bloom=222+115*c3+68*C;
+    surfaces[1][n]=bloom*c+48*S*s;
+    surfaces[1][n+1]=bloom*s+68*S*c-65*s3;
+    const flux=264+78*(c3*C+s3*S)+46*c2;
+    surfaces[2][n]=flux*c+50*S;
+    surfaces[2][n+1]=.79*flux*s+115*(s3*C-c3*S)+47*s2;
+    // Keep the sparkle positions stable between frames.
+    const haze=7+Math.random()**5*60;
+    dust[3*k]=(Math.random()-.5)*haze;
+    dust[3*k+1]=(Math.random()-.5)*haze;
+    dust[3*k+2]=.38+Math.random()**4*1.9;
   }
-  for(let i=0;i<320;i++){
-    const b=tau*i/320, C=cos(b), S=sin(b);
-    let path='';
-    ctx.beginPath();
-    for(let j=0;j<points.length;j++){
-      const [c,s,c2,s2,c3,s3]=points[j];
-      let x,y;
-      if(scene===0){
-        const r=262+27*c3+112*C+34*(s2*C+c2*S);
-        const z=113*s2+106*S+36*c3;
-        x=r*c+.13*z;
-        y=r*s*.71-z*.704;
-      }else if(scene===1){
-        const r=222+115*c3+68*C;
-        x=r*c+48*S*s;
-        y=r*s+68*S*c-65*s3;
-      }else{
-        const r=264+78*(c3*C+s3*S)+46*c2;
-        x=r*c+50*S;
-        y=.79*r*s+115*(s3*C-c3*S)+47*s2;
-      }
-      if(j===0) ctx.moveTo(x,y);
-      else ctx.lineTo(x,y);
-      if(i%16===0 && j%4===0) path+=(j?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);
-      if(Math.random()<.22){
-        const haze=Math.random()**5*60;
-        const radius=.36+Math.random()**4*1.55;
-        ctx.globalAlpha=.18+Math.random()*.74;
-        ctx.fillRect(x+(Math.random()-.5)*(haze+7),y+(Math.random()-.5)*(haze+7),radius,radius);
-      }
+}
+const weights=[1,0,0];
+function drawSurface(time){
+  const [u,v,w]=weights, [orbit,bloom,flux]=surfaces;
+  const resolution=Math.min(1300,Math.max(720,Math.ceil(form.clientWidth*1.5)));
+  if(canvas.width!==resolution) canvas.width=canvas.height=resolution;
+  const scale=canvas.width/1000;
+  ink.setTransform(scale,0,0,scale,canvas.width/2,canvas.height/2);
+  ink.clearRect(-500,-500,1000,1000);
+  ink.rotate(u*angles[0]+v*angles[1]+w*angles[2]);
+  ink.globalCompositeOperation='lighter';
+  const gradient=ink.createLinearGradient(-300,250,200,-320);
+  for(let k=0;k<5;k++){
+    const rgb=[16,8,0].map(bit=>Math.round(weights.reduce((sum,t,i)=>sum+t*((palettes[i][k]>>bit)&255),0)));
+    gradient.addColorStop(k/4,'rgb('+rgb.join(',')+')');
+  }
+  ink.strokeStyle=gradient;
+  ink.fillStyle=gradient;
+  for(let i=0;i<strands;i++){
+    ink.beginPath();
+    ink.globalAlpha=.65;
+    const strand=new Path2D();
+    for(let j=0;j<steps;j++){
+      const k=i*steps+j,n=2*k;
+      const x=orbit[n]*u+bloom[n]*v+flux[n]*w;
+      const y=orbit[n+1]*u+bloom[n+1]*v+flux[n+1]*w;
+      strand.lineTo(x,y);
+      const r=dust[3*k+2];
+      ink.rect(x+dust[3*k],y+dust[3*k+1],r,r);
     }
-    ctx.globalAlpha=.095+.32*(.5+.5*sin(17*b))**2;
-    ctx.lineWidth=.67 + (i % 7 === 0 ? .46 : 0);
-    ctx.stroke();
-    // A few moving highlights follow the same contours without redrawing the whole canvas.
-    if(path){
-      const line=document.createElementNS('http://www.w3.org/2000/svg','path');
-      line.setAttribute('d',path+'Z');
-      line.setAttribute('pathLength','1000');
-      line.setAttribute('stroke-dasharray','1 2 3 2 16 382 1 3 4 2 10 574');
-      line.setAttribute('stroke-opacity','.48');
-      line.style.animationDuration=(12+i%9)+'s';
-      line.style.animationDelay=-(i*1.61)+'s';
-      threads.append(line);
+    ink.fill();
+    strand.closePath();
+    ink.globalAlpha=.16+.46*(.5+.5*sin(17*tau*i/strands))**2;
+    ink.lineWidth=.83+(i%7===0 ? .5 : 0);
+    ink.stroke(strand);
+    if(i%8===0){
+      ink.globalAlpha=.7;
+      ink.setLineDash([2,6,25,810]);
+      ink.lineDashOffset=-time*.09-i*71;
+      ink.stroke(strand);
+      ink.setLineDash([]);
     }
   }
 }
-let index=0;
-const forms=['Orbit','Bloom','Flux'];
-function changeScene(delta){
-  index=(index+forms.length+delta)%forms.length;
-  const next=document.createElement('canvas');
-  next.width=next.height=1300;
-  render(next,index);
-  $('#sculpture canvas').replaceWith(next);
-  if(!reduced.matches&&!hero.classList.contains('paused')){
-    form.animate([{opacity:.2,scale:'.84',rotate:'-20deg',filter:'blur(14px)'},{opacity:1,scale:'1',rotate:'0deg',filter:'blur(0px)'}],
-      {duration:900,easing:'cubic-bezier(.2,.7,.2,1)'});
-  }
+
+const holdTime=6000, morphTime=8000;
+let index=0, elapsed=0, clock=0, transition=null, lastTick=0, animationFrame=0;
+function labelScene(){
   $('#count').textContent='0'+(index+1);
   $('#scene-name').textContent=forms[index];
 }
-render($('#form canvas'),0);
+function startMorph(delta, duration){
+  index=(index+delta+forms.length)%forms.length;
+  transition={from:weights.slice(),duration};
+  elapsed=0;
+}
+function advance(ms){
+  elapsed+=ms;
+  if(!transition && elapsed<holdTime) return;
+  if(!transition) startMorph(1,morphTime);
+  const t=Math.min(1,elapsed/transition.duration);
+  const blend=(1-cos(Math.PI*t))/2;
+  weights.forEach((_,i)=>weights[i]=transition.from[i]*(1-blend)+(i===index?blend:0));
+  if(t>=.5 && $('#scene-name').textContent!==forms[index]) labelScene();
+  if(t===1){transition=null;elapsed=0}
+  clock+=ms;
+  drawSurface(clock);
+}
+function stopped(){
+  return reduced.matches || hero.classList.contains('paused');
+}
+function animateSurface(now){
+  const dt=now-lastTick;
+  if(dt>=1000/30){
+    lastTick=now;
+    advance(Math.min(dt,100));
+  }
+  animationFrame=requestAnimationFrame(animateSurface);
+}
+function syncMotion(){
+  cancelAnimationFrame(animationFrame);
+  if(reduced.matches && transition) advance(transition.duration);
+  if(stopped() || document.hidden || hero.classList.contains('away')) return;
+  lastTick=performance.now();
+  animationFrame=requestAnimationFrame(animateSurface);
+}
+function changeScene(delta){
+  startMorph(delta,1500);
+  if(stopped()) advance(transition.duration);
+}
+drawSurface(0);
+syncMotion();
+new MutationObserver(syncMotion).observe(hero,{attributes:true,attributeFilter:['class']});
+document.addEventListener('visibilitychange',syncMotion);
+reduced.addEventListener('change',syncMotion);
 $('.controls').hidden=false;
 $('#previous').onclick=()=>changeScene(-1);
 $('#next').onclick=()=>changeScene(1);
